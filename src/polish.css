@@ -7,7 +7,10 @@
 .sidebar nav>button.active:hover { background:var(--brand-100); }
 
 .header-actions,.profile { min-width:0; }
-.profile>span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.profile { width:max-content; min-width:260px; max-width:min(380px,45vw); padding:0 16px; gap:8px; }
+.profile>.profile-icon { flex:0 0 24px; padding:0; }
+.profile>span:last-child { padding:0; text-align:left; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.profile>span:last-child small { width:max-content; max-width:100%; margin-inline:auto; text-align:center; }
 .filter-bar { flex-wrap:wrap; row-gap:12px; }
 .filter-tabs { flex-wrap:wrap; }
 .detail-buttons,.request-actions { flex-wrap:wrap; gap:12px; }

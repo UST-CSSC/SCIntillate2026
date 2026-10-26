@@ -19,9 +19,9 @@ body { color:var(--text); }
 .brand-circle .council-logo { width:100%; height:100%; object-fit:contain; }
 .profile { background:rgba(255,255,255,.08); color:white; border-color:rgba(255,255,255,.25); }
 .notification-button { color:white; }
-.notification-unread { background:#fff; }
+.notification-unread { background:var(--surface); }
 .notification-button:hover { background:rgba(255,255,255,.1); }
-.sidebar { background:#fff; border-right:1px solid var(--line); color:var(--text-muted); }
+.sidebar { background:var(--surface); border-right:1px solid var(--line); color:var(--text-muted); }
 .sidebar nav>button { border-radius:var(--radius-control) 0 0 var(--radius-control); }
 .sidebar nav>button.active { background:var(--brand-100); color:var(--brand-700); font-weight:600; }
 .sidebar nav>button:hover { background:var(--surface-muted); }
@@ -45,7 +45,7 @@ body { color:var(--text); }
 .status-cancelled { background:var(--surface-muted); color:var(--text-muted); }
 .design-button,.design-button.mint,.design-button.blue,.design-button.green,.login-submit { background:var(--brand-700); color:white; border:1px solid var(--brand-700); font-weight:600; }
 .design-button.gray,.design-button.lavender,.design-button.magenta,.design-button.blush,.design-button.pale-blue,.design-button.pale-green { background:var(--surface); color:var(--brand-900); border-color:var(--line); }
-.design-button.pink,.design-button.red { background:var(--danger-bg); color:var(--danger); border-color:#efbcb6; }
+.design-button.pink,.design-button.red { background:var(--danger-bg); color:var(--danger); border-color:var(--danger); }
 .form-actions .design-button.pink { color:var(--brand-900); background:var(--surface); border-color:var(--line); }
 .design-button:not(:disabled):hover,.login-submit:hover { filter:brightness(.94); }
 button:disabled { opacity:.5; }
@@ -65,7 +65,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .own-message>div,.revision-office { background:var(--brand-100); color:var(--text); border-color:var(--line); }
 .revision-heading,.logs-modal>h2,.logs-heading { background:var(--surface-muted); color:var(--brand-900); border-color:var(--line); }
 .reply-form>button { background:var(--brand-700); color:white; }
-.login-screen { background:linear-gradient(to right,#fff 42.5694%,var(--brand-100) 42.5694%); }
+.login-screen { background:linear-gradient(to right,var(--surface) 42.5694%,var(--brand-100) 42.5694%); }
 .login-brand { color:var(--brand-900); }
 .login-media { opacity:.35; }
 
@@ -106,11 +106,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .detail-row,.office-request { border-color:var(--line); }
 .detail-row a,.remarks-link,.agenda-event>.agenda-open { color:var(--brand-700); }
 .office-request>button { background:var(--brand-700); }
-.pipeline-pending .pipeline-dot { border-color:var(--warning); }
+.pipeline-pending .pipeline-dot { background:var(--warning-bg); border-color:var(--warning); }
 .pipeline-pending .pipeline-dot:after { background:var(--warning); }
-.pipeline-approved .pipeline-dot { border-color:var(--success); }
+.pipeline-approved .pipeline-dot { background:var(--success-bg); border-color:var(--success); }
 .pipeline-approved .pipeline-dot:after { background:var(--success); }
-.pipeline-with-revisions .pipeline-dot { border-color:var(--danger); }
+.pipeline-with-revisions .pipeline-dot { background:var(--danger-bg); border-color:var(--danger); }
 .pipeline-with-revisions .pipeline-dot:after { background:var(--danger); }
 .modal-close { top:8px; right:8px; width:44px; height:44px; min-width:44px; min-height:44px; }
 .logs-modal { display:flex; flex-direction:column; overflow:hidden; }
