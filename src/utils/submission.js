@@ -1,3 +1,4 @@
+import {venueError,venuesRelated} from './venues.js'
 export const scheduleGroups=['ingress','activity','egress']
 export const scheduleLabels={ingress:'Ingress Schedule',activity:'Activity Schedule',egress:'Egress Schedule'}
 export const emptyScheduleRow=()=>({startDate:'',endDate:'',startTime:'',endTime:''})
@@ -17,11 +18,12 @@ export function initialError(d){
 const range=row=>[new Date(`${row.startDate}T${row.startTime}`).getTime(),new Date(`${row.endDate}T${row.endTime}`).getTime()]
 export function scheduleError(d,projects=[]){
  if(!d.venue?.trim()||!d.nature?.length||!d.flags?.length)return 'Please fill out all required input fields in order to proceed to the next step.'
+ const metadataError=venueError(d,projects);if(metadataError)return metadataError
  const schedules=projectSchedules(d),rows=filledRows(schedules)
  for(const group of scheduleGroups)if(!rows.some(row=>row.group===group))return `Enter at least one complete row for ${scheduleLabels[group]}.`
  for(const row of rows){if(['startDate','endDate','startTime','endTime'].some(key=>!row[key]))return `Complete all four fields in each used ${scheduleLabels[row.group]} row.`;const [start,end]=range(row);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return 'Each schedule must end after it starts.'}
  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const [a,b]=range(rows[i]),[c,e]=range(rows[j]);if(a<e&&b>c)return 'Schedule rows overlap. Please adjust the date and time.'}
- for(const project of projects){if(project.id===d.id||project.status==='CANCELLED'||project.venue?.trim().toLowerCase()!==d.venue.trim().toLowerCase())continue;for(const occupied of filledRows(projectSchedules(project))){const [a,b]=range(occupied);if(rows.some(row=>{const[c,e]=range(row);return c<b&&e>a}))return 'Chosen date and time is unavailable. Please change the project’s date and time in order to proceed to the next step.'}}
+ for(const project of projects){if(project.id===d.id||project.status==='CANCELLED'||!venuesRelated(project.venue,d.venue,[d,...projects]))continue;for(const occupied of filledRows(projectSchedules(project))){const [a,b]=range(occupied);if(rows.some(row=>{const[c,e]=range(row);return c<b&&e>a}))return 'Chosen date and time is unavailable. Please change the project’s date and time in order to proceed to the next step.'}}
  return ''
 }
 export function scheduleSummary(schedules){

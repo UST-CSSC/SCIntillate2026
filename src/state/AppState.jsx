@@ -1,6 +1,6 @@
 import { documentFile } from '../utils/templateFiles'
 import { blankSchedules } from '../utils/submission'
-import { canManageProject } from '../utils/officePermissions'
+import { canManageProject, canCreateProject } from '../utils/officePermissions'
 import { resolveTestAccount, currentAccount } from '../data/testAccounts'
 import { canApproveAs, approverRoles, availableReviewerNotices, reviewNotification } from '../utils/reviewerWorkflow'
 import { approvalOffices, approvalChecks, approvalWorkflow, projectApprovalStatus } from '../utils/approvalProgress'
@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const KEY = 'scintillate.actor1.v1'
 const StateContext = createContext(null)
 export const offices = ['Office of the External Vice President', 'Office of the Public Relations Officer', 'Office of the Treasurer', 'Office of the Assistant Treasurer', 'Office of the Chief-of-Staff']
-export const blankDraft = () => ({ title: '', activityType: '', eReserve: '', description: '', proponents: '', participantsCount: '', participants: [], sdgs: [], venue: '', startDate: '', startTime: '', startEndTime: '', endDate: '', endStartTime: '', endTime: '', materials: '', folderLink: '', funds: [], totalAmount: '', nature: [], flags: [], officeRequests: {}, schedules:blankSchedules() })
+export const blankDraft = () => ({ title: '', activityType: '', eReserve: '', description: '', proponents: '', participantsCount: '', participants: [], sdgs: [], venue: '', venueAccess:'', venueUsage:'', wholeVenue:'', startDate: '', startTime: '', startEndTime: '', endDate: '', endStartTime: '', endTime: '', materials: '', folderLink: '', funds: [], totalAmount: '', nature: [], flags: [], officeRequests: {}, schedules:blankSchedules() })
 const initial = () => {
   try {
     const data = JSON.parse(localStorage.getItem(KEY) || 'null')
@@ -61,7 +61,7 @@ export function AppStateProvider({ children }) {
   const saveProject = () => {
     const d = draftFor(state)
     const existing = state.projects.find(p => p.id === d.id)
-    if((user?.actor||1)!==1 || (existing&&!canManageProject(user,existing)))return null
+    if(!canCreateProject(user) || (existing&&!canManageProject(user,existing)))return null
     const now = new Date()
     const academicYear = now.getMonth() >= 5 ? now.getFullYear() : now.getFullYear() - 1
     const projectNo = existing?.projectNo || `${String(academicYear).slice(-2)}${String(academicYear + 1).slice(-2)}-${String(state.projects.length + 1).padStart(6, '0')}`

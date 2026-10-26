@@ -14,7 +14,10 @@ export function canApproveAs(user, checkId) {
   if (!office || user.canApprove !== true || (user.actor !== 1 && !user.approverRole)) return false
   return checkId === office.id || (checkId === 'eReserve' && office.id === 'secretary' && user.canEncode === true)
 }
+export function canCreateProject(user) {
+  return !!user && user.actor === 1 && !['president','secretary'].includes(user.officeId)
+}
 export function canManageProject(user, project) {
-  if (!user || (user.actor || 1) !== 1) return false
+  if (!canCreateProject(user)) return false
   return !!project?.createdByEmail && project.createdByEmail === user.email
 }

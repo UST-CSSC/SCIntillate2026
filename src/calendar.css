@@ -1,64 +1,61 @@
-@font-face {
-  font-family: 'Inter Calendar';
-  src: url('/assets/fonts/InterVariable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 .calendar-main { display:block; padding:24px; }
-.figma-calendar {
-  --calendar-text:#292a34;
-  --calendar-grid-line:rgba(0,0,0,.07);
-  font-family:'Inter Calendar',sans-serif;
-  background:#fff;
-  color:var(--calendar-text);
-  border:var(--border-width) solid var(--border-default);
-  border-radius:var(--radius-card);
-  padding:16px;
-}
-.figma-calendar-header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-bottom:8px; border-bottom:var(--border-width) solid rgba(0,0,0,.2); }
-.figma-calendar-legend { display:flex; flex-direction:column; flex-shrink:0; gap:4px; color:#000; }
-.figma-calendar-legend strong { font:700 14px/20px 'Inter Calendar',sans-serif; }
-.figma-calendar-legend>span { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; line-height:16px; }
-.figma-calendar-legend i { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
-.calendar-fill-approved { background:#43ff1d; }
-.calendar-fill-pending { background:#ff8d28; }
-.calendar-fill-needs-attention { background:#ff2d55; }
-.figma-calendar-navigation { display:flex; align-items:center; gap:16px; }
-.figma-calendar-navigation h1 { margin:0; color:var(--calendar-text); font:500 30px/36px 'Inter Calendar',sans-serif; letter-spacing:-.75px; white-space:nowrap; }
-.figma-calendar-navigation h1 strong { font-weight:700; }
-.calendar-month-arrow { position:relative; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; padding:0; background:transparent; isolation:isolate; }
-.calendar-month-arrow::before { content:''; position:absolute; width:36px; height:36px; border-radius:50%; background:#fff; box-shadow:0 1px 1.5px #0000001a,0 1px 1px #0000001a; z-index:-1; }
-.calendar-month-arrow img { flex-shrink:0; }
-.calendar-today { background:#fff; color:var(--calendar-text); border:var(--border-width) solid var(--border-default); border-radius:var(--radius-control); min-height:40px; padding:8px 12px; font:500 13px/20px 'Inter Calendar',sans-serif; }
-.figma-calendar-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); padding:8px 0; }
-.figma-calendar-weekdays>span { text-align:center; font-size:12px; line-height:16px; font-weight:500; color:rgba(41,42,52,.5); }
-.figma-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:repeat(var(--week-count),minmax(83px,auto)); border-top:var(--border-width) solid var(--calendar-grid-line); border-left:var(--border-width) solid var(--calendar-grid-line); }
-.figma-calendar-day,.figma-calendar-empty { min-width:0; min-height:83px; border-right:var(--border-width) solid var(--calendar-grid-line); border-bottom:var(--border-width) solid var(--calendar-grid-line); background:#fff; }
-.figma-calendar-empty,.figma-calendar-day.is-weekend { background:#f6f7f9; }
-.figma-calendar-day { position:relative; padding:26px 4px 4px; cursor:pointer; }
-.calendar-day-select { position:absolute; top:0; left:0; width:100%; height:26px; display:flex; align-items:flex-start; justify-content:flex-start; padding:4px; margin:0; border:0; border-radius:0; background:transparent; color:var(--calendar-text); font:500 12px/16px 'Inter Calendar',sans-serif; }
-.calendar-day-select.is-today>span { font-weight:800; }
+.activity-calendar { background:var(--surface); color:var(--text); border:var(--border-width) solid var(--border-panel); border-radius:var(--radius-card); font-family:var(--font-ui); overflow:hidden; }
+.activity-calendar-title { margin:0; padding:12px 16px; background:var(--brand-900); color:var(--surface); font:600 16px/24px var(--font-ui); }
+.calendar-venue-details { margin-top:16px; padding:16px; border-top:var(--border-width) solid var(--border-soft); border-bottom:var(--border-width) solid var(--border-soft); }
+.calendar-venue-details h2 { margin:0 0 16px; font:700 13px/20px var(--font-ui); text-transform:uppercase; letter-spacing:.3px; }
+.calendar-venue-legends { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.calendar-venue-legends h3 { margin:0; font:700 13px/20px var(--font-ui); }
+.calendar-venue-legends ul { margin:4px 0 0; padding:0 0 0 12px; list-style:none; }
+.calendar-venue-legends li { display:flex; align-items:baseline; gap:6px; margin-top:4px; color:var(--text-muted); font:400 12px/18px var(--font-ui); }
+.calendar-venue-legends strong { font-weight:700; color:var(--text); }
+.calendar-venue-legends i { display:inline-block; flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:var(--text-muted); }
+.calendar-venue-legends i.venue-private { background:var(--brand-900); }
+.calendar-venue-filter { display:flex; align-items:center; gap:16px; margin-top:24px; font:500 13px/20px var(--font-ui); color:var(--text-muted); }
+.calendar-venue-filter select { width:min(576px,100%); min-width:0; min-height:44px; padding:10px 12px; background:var(--surface); color:var(--text); border:var(--border-width) solid var(--border-default); border-radius:var(--radius-control); font:400 14px/20px var(--font-ui); }
+.calendar-color-legend { display:flex; align-items:center; gap:16px; margin-top:16px; padding-top:12px; border-top:var(--border-width) solid var(--border-soft); font:500 12px/18px var(--font-ui); }
+.calendar-color-legend>span { flex:0 0 80px; color:var(--text-muted); }
+.calendar-color-legend>div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); min-width:0; flex:1; overflow:hidden; border-radius:var(--radius-control); }
+.calendar-color-legend>div>span { padding:8px 6px; text-align:center; font-weight:600; }
+.calendar-fill-approved { background:var(--success); color:var(--surface); }
+.calendar-fill-pending { background:var(--warning); color:var(--surface); }
+.calendar-fill-needs-attention { background:var(--danger); color:var(--surface); }
+.calendar-fill-logistics { background:var(--line); color:var(--text); }
+.calendar-month-container { padding:16px; }
+.figma-calendar { border:var(--border-width) solid var(--border-default); border-radius:var(--radius-control); overflow:hidden; background:var(--surface); color:var(--text); }
+.figma-calendar-header { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:16px; border-bottom:var(--border-width) solid var(--border-soft); }
+.figma-calendar-header h2 { margin:0; font:700 20px/28px var(--font-ui); }
+.figma-calendar-navigation { display:flex; align-items:center; gap:4px; }
+.figma-calendar-navigation button { display:grid; place-items:center; min-width:44px; min-height:44px; padding:8px 12px; background:var(--brand-900); color:var(--surface); border:var(--border-width) solid var(--brand-900); border-radius:var(--radius-control); font:600 14px/20px var(--font-ui); }
+.figma-calendar-navigation .calendar-today { font-weight:500; }
+.figma-calendar-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+.figma-calendar-weekdays>span { padding:8px 0; text-align:center; font:600 13px/20px var(--font-ui); color:var(--brand-900); border-right:var(--border-width) solid var(--border-soft); }
+.figma-calendar-weekdays>span:last-child { border-right:0; }
+.figma-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:repeat(var(--week-count),minmax(140px,auto)); border-top:var(--border-width) solid var(--border-soft); }
+.figma-calendar-day,.figma-calendar-empty { min-width:0; min-height:140px; border-right:var(--border-width) solid var(--border-soft); border-bottom:var(--border-width) solid var(--border-soft); background:var(--surface); }
+.figma-calendar-grid>:nth-child(7n) { border-right:0; }
+.figma-calendar-grid>:nth-last-child(-n+7) { border-bottom:0; }
+.figma-calendar-empty,.figma-calendar-day.is-weekend { background:var(--surface-muted); }
+.figma-calendar-day { position:relative; padding:40px 6px 6px; cursor:pointer; }
+.calendar-day-select { position:absolute; top:0; right:0; width:100%; height:40px; display:flex; align-items:flex-start; justify-content:flex-end; padding:6px; border:0; border-radius:0; background:transparent; color:var(--text-muted); font:500 13px/20px var(--font-ui); }
+.calendar-day-select.is-today { font-weight:800; color:var(--text); }
 .figma-calendar-events { position:relative; display:flex; flex-direction:column; gap:4px; pointer-events:none; }
-.figma-calendar-event { display:flex; flex-direction:column; align-items:stretch; text-align:left; padding:4px; border:0; border-radius:4px; min-width:0; width:100%; color:var(--calendar-text); pointer-events:auto; }
-.figma-calendar-event strong { font:700 12px/15px 'Inter Calendar',sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.figma-calendar-event>span { font:500 11px/14px 'Inter Calendar',sans-serif; overflow-wrap:anywhere; }
-.figma-calendar button:hover { cursor:pointer; filter:none; }
-.figma-calendar button:focus-visible { outline:var(--border-width) solid var(--border-default); outline-offset:-1px; }
-.calendar-day-select:focus-visible { z-index:2; }
-.calendar-day-dialog { width:min(560px,100%); box-shadow:none; font-family:'Inter Calendar',sans-serif; color:#292a34; }
+.figma-calendar-event { display:flex; flex-direction:column; justify-content:center; align-items:stretch; text-align:left; gap:2px; padding:6px; border:0; border-radius:0; min-height:44px; min-width:0; width:100%; pointer-events:auto; }
+.figma-calendar-event>span { font:600 11px/15px var(--font-ui); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.figma-calendar-event strong { font:600 12px/16px var(--font-ui); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.activity-calendar button:hover { cursor:pointer; filter:none; }
+.activity-calendar button:focus-visible { outline:var(--border-width) solid var(--border-focus); outline-offset:2px; }
+.calendar-day-select:focus-visible { outline-offset:-2px; z-index:2; }
+.calendar-day-dialog { width:min(560px,100%); font-family:var(--font-ui); color:var(--text); }
 .calendar-day-dialog>header { padding:0 0 16px; border-bottom:var(--border-width) solid var(--border-default); }
-.calendar-day-dialog h2 { margin:0; font:600 20px/28px 'Inter Calendar',sans-serif; }
+.calendar-day-dialog h2 { margin:0; font:600 20px/28px var(--font-ui); }
 .calendar-day-dialog header p { margin:6px 0 0; font-size:13px; }
 .calendar-dialog-events { display:flex; flex-direction:column; }
-.calendar-dialog-event { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:18px 0; width:100%; text-align:left; color:inherit; background:#fff; border:0; border-bottom:var(--border-width) solid var(--border-default); border-radius:0; font:400 14px/20px 'Inter Calendar',sans-serif; }
+.calendar-dialog-event { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:18px 0; width:100%; text-align:left; color:inherit; background:var(--surface); border:0; border-bottom:var(--border-width) solid var(--border-default); border-radius:0; font:400 14px/20px var(--font-ui); }
 .calendar-dialog-event:last-child { border-bottom:0; }
 .calendar-dialog-status { font-size:11px; font-weight:600; }
 .calendar-dialog-event>strong { font-size:16px; line-height:24px; }
 .calendar-dialog-open { text-decoration:underline; text-underline-offset:3px; }
-.calendar-dialog-event:focus-visible { outline:var(--border-width) solid var(--border-default); outline-offset:0; }
+.calendar-dialog-event:focus-visible { outline:var(--border-width) solid var(--border-focus); outline-offset:0; }
 .calendar-dialog-empty { padding:20px 0; font-size:14px; }
-@media(max-width:800px) { .calendar-main{padding:16px}.figma-calendar{padding:12px}.figma-calendar-header{flex-wrap:wrap;gap:16px}.figma-calendar-navigation{gap:8px}.figma-calendar-navigation h1{font-size:24px}.figma-calendar-grid{grid-template-rows:repeat(var(--week-count),minmax(83px,auto))} }
-.figma-calendar { box-shadow:0 10px 7.5px rgba(0,0,0,.1),0 4px 3px rgba(0,0,0,.1); }
-.calendar-day-dialog .modal-close { color:#292a34; background:#fff; border:var(--border-width) solid var(--border-default); border-radius:var(--radius-control); }
-.calendar-day-dialog .modal-close:focus-visible { outline:var(--border-width) solid var(--border-default); outline-offset:2px; }
+.calendar-day-dialog .modal-close { color:var(--text); background:var(--surface); border:var(--border-width) solid var(--border-default); border-radius:var(--radius-control); }
+@media(max-width:900px) { .calendar-main{padding:16px}.calendar-venue-legends{grid-template-columns:1fr;gap:12px}.figma-calendar-header{flex-wrap:wrap;gap:12px}.calendar-color-legend{align-items:flex-start}.calendar-color-legend>div{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-month-container{padding:12px}.figma-calendar-navigation button{padding:8px;min-width:40px}.figma-calendar-day{padding-left:3px;padding-right:3px} }

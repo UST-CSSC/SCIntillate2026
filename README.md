@@ -9,14 +9,15 @@ SCIntillate is a frontend project and approval management system for the UST Col
 - Ingress, activity and egress schedules with local venue-conflict checks.
 - Office request forms, approval tracking, remarks and approval logs. Each new approval requires agreement from the project head and the reviewing office.
 - Secretary AAF uploads with browser-local file storage and project-head downloads after E-Reserve approval.
-- Calendar, project filters and notifications.
+- Activity calendar with venue filtering, public/private venue labels, whole/partition matching, and ingress/activity/egress entries.
+- Project filters and notifications.
 - Document template links and browser-local document uploads, editing and deletion.
 
 Actor 1 covers staff and other users; Actor 2 covers the President/VP office and authorized staff; Actor 3 covers the Secretary’s office. Staff approvals record the assigned office, entered approver name and signed-in demo email.
 
-President and IVP use the President email and select their role after login. Secretary and Assistant Secretary use the Secretary email and select their role after login. Personal dashboards show only the creator’s projects; the samples belong to the project-head demo account. Drafts are stored separately for each account.
+President and IVP use the President email and select their role after login. Secretary and Assistant Secretary use the Secretary email and select their role after login. President/IVP and Secretariat accounts cannot create projects. The other office accounts can create projects and act as project heads for their own records. Personal dashboards include the Needs Attention filter and show only the creator’s projects; the samples belong to the project-head demo account. Drafts are stored separately for each account.
 
-Approval follows Secretary → requested service offices in parallel (EVP, Treasurer, Assistant Treasurer, PRO, Chief-of-Staff) → Auditor → President/IVP → E-Reserve. Offices marked No are excluded from the required approval count. Secretary has a For Encoding dashboard filter.
+Approval follows Secretary → requested service offices in parallel (EVP, Treasurer, Assistant Treasurer, PRO, Chief-of-Staff) → Auditor → President/IVP → E-Reserve. Offices marked No are excluded from the required approval count. Each office has its own pipeline entry, dates and remarks; the five service offices remain parallel reviews. Secretary has a For Encoding dashboard filter.
 
 Three labeled sample projects are defined in `src/data/sampleEvents.js`. Demo accounts are defined in `src/data/testAccounts.js` and are intended for this private frontend release. Document template links and the Activity Approval Form currently open local placeholder pages; replace them in `src/data/templateDocuments.js` when the real files are available.
 
