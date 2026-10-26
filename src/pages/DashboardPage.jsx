@@ -1,0 +1,18 @@
+import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { Shell, Asset } from '../components/DesignUI'
+import { useAppState, dateLabel, offices } from '../state/AppState'
+import ProjectCard from '../components/ProjectCard'
+export function ProjectFilters({ projects, active, setActive, query, setQuery, approvals = false, dashboardLayout = false }) {
+ const statuses = ['All','Pending','Needs Attention','Approved','Cancelled']
+ return <div className="filter-bar"><div className="filter-tabs">{statuses.map(status => <button key={status} className={active === status ? 'selected' : ''} onClick={() => setActive(status)}>{status} ({status === 'All' ? projects.length : projects.filter(p => p.status === status.toUpperCase()).length})</button>)}</div><label className="search-box">{dashboardLayout ? <img src="/assets/dashboard-v2/search.svg" alt="" /> : <Asset name="6c67f.svg" />}<input aria-label="Search Project" placeholder="Search Project" value={query} onChange={e => setQuery(e.target.value)} /></label></div>
+}
+export function Stats({ projects, approvals = false }) {
+ const stats = [[approvals ? 'Total Received' : 'Total Submitted',projects.length,'This term'],['For E-Reserve',projects.filter(p => p.eReserve === 'Yes').length,'E-Reserve Encoding'],['For Internal',projects.filter(p => p.eReserve === 'No').length,'No need for E-Reserve'],['Approved',projects.filter(p => p.status === 'APPROVED').length,approvals ? 'By your Office' : 'Ready for implementation']]
+ return <div className="stats">{stats.map(([label, count, note]) => <div key={label}><span>{label}</span><strong>{count}</strong><small>{note}</small></div>)}</div>
+}
+export const filterProjects = (projects, active, query) => projects.filter(p => (active === 'All' || p.status === active.toUpperCase()) && `${p.title} ${p.projectNo} ${p.activityType}`.toLowerCase().includes(query.trim().toLowerCase()))
+export default function DashboardPage() {
+ const { state: navigationState } = useLocation(); const { projects } = useAppState(); const [active, setActive] = useState('All'); const [query, setQuery] = useState(''); const navigate = useNavigate()
+ return <Shell className="dashboard-main dashboard-redesign"><Stats projects={projects} /><ProjectFilters {...{ projects, active, setActive, query, setQuery }} dashboardLayout />{navigationState?.notice && <p role="status">{navigationState.notice}</p>}<div className="project-list">{filterProjects(projects, active, query).map(p => <ProjectCard key={p.id} project={p} onViewDetails={() => navigate(`/project/${p.id}`)} />)}</div></Shell>
+}

@@ -1,0 +1,31 @@
+import { canApproveAs } from '../utils/reviewerWorkflow'
+import { approvalWorkflow, approvalOffices } from '../utils/approvalProgress'
+import { useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Shell, FormHeading, FormRow, Choices, DesignButton, Modal, ErrorModal } from '../components/DesignUI'
+import { useAppState, offices } from '../state/AppState'
+import RevisionsChatModal from '../components/RevisionsChatModal'
+export default function ViewRequestFormPage() {
+ const { id } = useParams(); const [params] = useSearchParams(); const office = params.get('office') || offices[0]
+ const { projects, saveRequest, approveRequest, user } = useAppState(); const p = projects.find(p => p.id === id); const navigate = useNavigate(); const request = p?.requests[office]
+ const ownStep=approvalOffices.find(step=>step.office===office)
+ const role=params.get('role')==='office'&&canApproveAs(user,ownStep?.id)?'office':'head'
+ const [form, setForm] = useState(() => ({ budget: '', date: '', requirements: '', help: '', folderLink: '', other: '', ...request })); const [modal, setModal] = useState(''); const [name, setName] = useState(''); const [error, setError] = useState('')
+ const cancelled = p?.status === 'CANCELLED'; const readOnly = request?.status === 'APPROVED' || cancelled
+ if (!p) return <Shell className="request-main" />
+ const approvalStep = approvalOffices.find(step => step.office === office)
+ const workflow = approvalWorkflow(p)
+ const approvalReady = !approvalStep || workflow.canApprove(approvalStep.id)
+ const gateReason = approvalStep ? workflow.blockedReason(approvalStep.id) : ''
+ const input = (key,label,type = 'text') => <input type={type} placeholder={type === "date" ? "Select the project date" : ({budget: "Describe the budget allocation", requirements: "Describe your requirements", folderLink: "Paste the project folder link", other: "Enter additional requirements"}[key])} aria-label={label} readOnly={readOnly} value={form[key] || ''} onChange={e => setForm({ ...form, [key]: e.target.value })} />
+ const validate = () => {
+  if (['budget','date','requirements','help','folderLink'].some(k => !form[k]?.trim())) return 'Please fill out all required input fields in order to proceed to the next step.'
+  try { const url=new URL(form.folderLink); if(!['https:','http:'].includes(url.protocol))return 'Please enter a valid project folder link.' } catch { return 'Please enter a valid project folder link.' }
+  return ''
+ }
+ const save = () => {
+  const message=validate(); if(message)return setError(message)
+  saveRequest(p.id, office, form); navigate(`/project/${p.id}`)
+ }
+ return <Shell className="request-main"><FormHeading title="Office Name Request Form" /><div className="project-table request-table"><FormRow label="How is budget allocated">{input('budget','How is budget allocated')}</FormRow><FormRow label="Project Date">{input('date','Project Date','date')}</FormRow><FormRow label="Ano kailangan mo?">{input('requirements','Ano kailangan mo?')}</FormRow><FormRow label="Do you need help?"><Choices disabled={readOnly} name="help" options={['Yes','No']} value={form.help} onChange={help => !readOnly && setForm({ ...form, help })} /></FormRow><FormRow label="Project folder link">{input('folderLink','Project folder link','url')}</FormRow><FormRow label="<add more if needed>">{input('other','Additional requirements')}</FormRow></div>{readOnly&&<p className="workflow-gate-note" role="status">{cancelled?'This project is cancelled. The request form is read-only.':'This request has already been approved. The request form is read-only.'}</p>}{role === 'office' && !approvalReady && request?.status !== 'APPROVED' && <p className="workflow-gate-note" role="status">{gateReason || 'This project is cancelled.'}</p>}<div className="request-actions">{role === 'office' ? <><DesignButton color="blue" onClick={() => navigate('/approvals')}>Go to View Approvals</DesignButton><DesignButton color="magenta" disabled={cancelled} onClick={() => setModal('remarks')}>Leave Remarks</DesignButton><DesignButton color="lavender" onClick={() => navigate('/calendar', { state: { month: p.startDate.slice(0,7), date: p.startDate } })}>View Event Calendar</DesignButton><DesignButton color="green" disabled={cancelled || !approvalReady || request?.status === 'APPROVED'} title={gateReason} onClick={() => {const message=validate();if(message){setError(message);return}setModal('approve')}}>Approve</DesignButton></> : <><DesignButton color="blue" onClick={() => readOnly ? navigate(`/project/${p.id}`) : save()}>View Project</DesignButton><DesignButton color="magenta" onClick={() => setModal('remarks')}>Check Remarks</DesignButton><DesignButton color="lavender" onClick={() => navigate('/calendar', { state: { month: p.startDate.slice(0,7), date: p.startDate } })}>View Event Calendar</DesignButton></>}</div>{modal === 'remarks' && <RevisionsChatModal project={p} office={office} role={role} onClose={() => setModal('')} />}{modal === 'approve' && <Modal title="Approve this project" className="approve-modal" onClose={() => setModal('')} closeButton><h2>APPROVE THIS PROJECT?</h2><p>Once you clicked yes, this decision cannot be undone. Any sudden changes must be coordinated with the Project Head internally.</p><form onSubmit={e => { e.preventDefault(); if (!name.trim() || !approvalReady) return; const message=validate();if(message){setError(message);return} saveRequest(id, office, form); const result=approveRequest(id, office, name.trim()); if(!result.ok){setError(result.message);return} setModal('complete') }}><label>Enter Name of Approver:<input aria-label="Enter Name of Approver" placeholder="Enter approver’s name" required value={name} onChange={e => setName(e.target.value)} /></label><div className="confirm-actions"><DesignButton color="green">YES</DesignButton><DesignButton type="button" color="red" onClick={() => setModal('')}>NO</DesignButton></div></form></Modal>}{modal === 'complete' && <Modal title="Process complete" className="approval-complete"><h2>PROCESS COMPLETE</h2><p>This Project is officially APPROVED by your Office.</p><DesignButton color="green" onClick={() => navigate('/approvals')}>Go To Approvals</DesignButton></Modal>}{error && <ErrorModal message={error} onClose={() => setError('')} />}</Shell>
+}
