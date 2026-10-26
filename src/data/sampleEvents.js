@@ -3,8 +3,8 @@ import { approvalOffices } from '../utils/approvalProgress'
 const event = (id, title, status, date, number, completed) => ({
  attentionOffice: status === 'NEEDS ATTENTION' ? 'chiefOfStaff' : undefined,
  approvalChecks: Object.fromEntries(approvalOffices.map(({id}) => [id, completed.includes(id)])),
- id: `sample-event-${id}`, isSample: true, title, status, projectNo: `2627-${number}`, activityType: 'General', eReserve: 'Yes',
- description: '', proponents: '', participantsCount: '', participants: [], sdgs: [], venue: '', materials: '', folderLink: '', funds: [], totalAmount: '', nature: [], flags: [], officeRequests: { 'Office of the Treasurer':'Yes' },
+ createdByEmail:'projecthead@example.com', id: `sample-event-${id}`, isSample: true, title, status, projectNo: `2627-${number}`, activityType: 'General', eReserve: 'Yes',
+ description: '', proponents: '', participantsCount: '', participants: [], sdgs: [], venue: '', materials: '', folderLink: '', funds: [], totalAmount: '', nature: [], flags: [], officeRequests: Object.fromEntries(approvalOffices.filter(({id})=>['externalVicePresident','treasurer','assistantTreasurer','publicRelations','chiefOfStaff'].includes(id)).map(({office})=>[office,'Yes'])),
  startDate: date, endDate: date, startTime: '', startEndTime: '', endStartTime: '', endTime: '', createdAt: '2026-07-01T12:00:00', requests: { 'Office of the Treasurer': { budget:'', date, requirements:'', help:'', folderLink:'', other:'', status:completed.includes('treasurer') ? 'APPROVED' : 'PENDING', receivedAt:'2026-07-01T12:00:00', ...(completed.includes('treasurer') ? {resolvedAt:'2026-07-02T12:00:00'} : {}) } }, messages: [], agreements: {}, logs: []
 })
 export const sampleEvents = [

@@ -29,3 +29,14 @@ export function scheduleSummary(schedules){
  return first?{startDate:first.startDate,startTime:first.startTime,startEndTime:first.endTime,endDate:last.endDate,endStartTime:last.startTime,endTime:last.endTime}:{}
 }
 export function fundingError(d,offices){return d.totalAmount===''||!Number.isFinite(Number(d.totalAmount))||Number(d.totalAmount)<0||!d.funds?.length||offices.some(office=>!['Yes','No'].includes(d.officeRequests?.[office]))?'Please fill out all required input fields in order to proceed to the next step.':''}
+
+export function fieldError(key,value) {
+ if (!String(value ?? '').trim()) return 'This field is required.'
+ if (key === 'folderLink') {
+  try {const url=new URL(value);if(url.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(url.hostname)&&url.pathname!=='/')return ''}catch{}
+  return 'Enter a valid HTTPS Google Drive or Google Docs link.'
+ }
+ if (key==='participantsCount'&&(!Number.isInteger(Number(value))||Number(value)<=0))return 'Enter a whole number greater than zero.'
+ if (key==='totalAmount'&&(!Number.isFinite(Number(value))||Number(value)<0))return 'Enter an amount of zero or greater.'
+ return ''
+}
