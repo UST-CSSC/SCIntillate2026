@@ -4,7 +4,7 @@ import { Shell, Asset } from '../components/DesignUI'
 import { useAppState, dateLabel, offices } from '../state/AppState'
 import ProjectCard from '../components/ProjectCard'
 export function ProjectFilters({ projects, active, setActive, query, setQuery, approvals = false, dashboardLayout = false }) {
- const statuses = ['All','Pending','Needs Attention','Approved','Cancelled']
+ const statuses = ['All','Pending','Approved','Cancelled']
  return <div className="filter-bar"><div className="filter-tabs">{statuses.map(status => <button key={status} className={active === status ? 'selected' : ''} onClick={() => setActive(status)}>{status} ({status === 'All' ? projects.length : projects.filter(p => p.status === status.toUpperCase()).length})</button>)}</div><label className="search-box">{dashboardLayout ? <img src="/assets/dashboard-v2/search.svg" alt="" /> : <Asset name="6c67f.svg" />}<input aria-label="Search Project" placeholder="Search Project" value={query} onChange={e => setQuery(e.target.value)} /></label></div>
 }
 export function Stats({ projects, approvals = false, encodingQueue = false }) {
