@@ -12,8 +12,13 @@ SCIntillate is a frontend project and approval management system for the UST Col
 - Activity calendar with venue filtering, public/private venue labels, whole/partition matching, and ingress/activity/egress entries.
 - Project filters and notifications.
 - Document template links and browser-local document uploads, editing and deletion.
+- A 5-second animated splash screen after login, a collapsible sidebar (a slide-out drawer on mobile), a header showing the current page, and a profile drawer.
+- Approval pipeline with the service offices grouped as a simultaneous-review stage. Every required office has a "View Remarks" button that opens its remarks and review history; anyone who is not the project head or that office sees them read-only.
+- Skeleton loaders on the dashboards and project details. Records load synchronously from browser storage, so `src/hooks/usePageLoading.js` simulates a short loading delay; replace it with the request state once an API is connected.
 
 Actor 1 covers staff and other users; Actor 2 covers the President/VP office and authorized staff; Actor 3 covers the Secretary’s office. Staff approvals record the assigned office, entered approver name and signed-in demo email.
+
+OPRES Staff (`opres@example.com`) and OIVP Staff (`oivp@example.com`) are Actor 1 project heads with no approval-request forms, so they have no View Approvals tab. Project folder links must be Google Drive folder links (`https://drive.google.com/drive/folders/…`); the dashboard pipeline shows only the offices a project requires.
 
 President and IVP use the President email and select their role after login. Secretary and Assistant Secretary use the Secretary email and select their role after login. President/IVP and Secretariat accounts cannot create projects. The other office accounts can create projects and act as project heads for their own records. Personal dashboards include the Needs Attention filter and show only the creator’s projects; the samples belong to the project-head demo account. Drafts are stored separately for each account.
 

@@ -1,10 +1,23 @@
 import Icon, { assetIcons } from './Icon'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Header from './Header'
 import Sidebar from './Sidebar'
 
 export function Asset({ name, className = '', ...props }) { return name === "19ee4.svg" ? <img src="/assets/cssc-logo.png" alt="UST College of Science Student Council" className="council-logo" /> : assetIcons[name] ? <Icon name={assetIcons[name]} className={className} {...props} /> : <img src={`/assets/figma/${name}`} alt="" className={`figma-asset ${className}`} {...props} /> }
-export function Shell({ children, className = '', long = false }) { return <div className={`app-shell ${long ? 'long-screen' : ''}`}><Header /><div className="app-body"><Sidebar /><main className={className}>{children}</main></div></div> }
+const COLLAPSE_KEY = 'scintillate.sidebarCollapsed'
+const readCollapsed = () => { try { return localStorage.getItem(COLLAPSE_KEY) === '1' } catch { return false } }
+export function Shell({ children, className = '', long = false }) {
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const toggleCollapsed = () => setCollapsed(current => { const next = !current; try { localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0') } catch { /* storage unavailable */ } return next })
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = e => { if (e.key === 'Escape') setMenuOpen(false) }
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [menuOpen])
+  return <div className={`app-shell ${long ? 'long-screen' : ''} ${collapsed ? 'sidebar-collapsed' : ''} ${menuOpen ? 'sidebar-open' : ''}`}><Header menuOpen={menuOpen} onMenu={() => setMenuOpen(open => !open)} /><div className="app-body"><Sidebar collapsed={collapsed} onToggle={toggleCollapsed} onNavigate={() => setMenuOpen(false)} /><div className="sidebar-backdrop" aria-hidden="true" onClick={() => setMenuOpen(false)} /><main className={className}>{children}</main></div></div>
+}
 export function DesignButton({ children, color = 'mint', className = '', ...props }) { return <button className={`design-button ${color} ${className}`} {...props}>{children}</button> }
 export function Modal({ children, onClose, className = '', title, closeButton = false, global = false }) {
   const ref = useRef(null)

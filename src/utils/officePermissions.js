@@ -17,6 +17,9 @@ export function canApproveAs(user, checkId) {
 export function canCreateProject(user) {
   return !!user && user.actor === 1 && !['president','secretary'].includes(user.officeId)
 }
+export function canViewApprovals(user) {
+  return !!user && (user.actor || 1) === 1 && user.viewApprovals !== false
+}
 export function canManageProject(user, project) {
   if (!canCreateProject(user)) return false
   return !!project?.createdByEmail && project.createdByEmail === user.email
