@@ -37,7 +37,7 @@
 @media(max-width:1200px) { .approver-selection { padding:28px; } .approver-options { gap:24px; } .approver-options article { padding:20px; } }
 @media(max-width:1000px) { .approver-options,.reviewer-project-grid { grid-template-columns:minmax(0,1fr); } .approver-selection-main { padding:20px; } }
 .reviewer-approval-modal input { font-weight:400; }
-.revision-office strong { background:var(--brand-700); color:white; }
+.revision-office strong { background:var(--brand-700); color:var(--on-brand); }
 .revision-office>span { color:var(--warning); }
 .revision-office>.revision-resolved { color:var(--success); }
 .agreement-buttons>button { display:flex; align-items:center; gap:8px; }

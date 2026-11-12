@@ -15,7 +15,7 @@ export default function Header({ menuOpen = false, onMenu }) {
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const profileRef = useRef(null)
-  const { user, projects, notifications:allNotifications, markRead, logout } = useAppState()
+  const { user, projects, notifications:allNotifications, markRead } = useAppState()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const {actor,home,href,reviewer,loginPath}=useActor()
@@ -53,7 +53,7 @@ export default function Header({ menuOpen = false, onMenu }) {
           </dl>
           <div className="profile-drawer-actions">
             <button type="button" onClick={() => { setProfileOpen(false); navigate(home) }}><Icon name="dashboard" />Dashboard</button>
-            <button type="button" className="profile-logout" onClick={() => { logout(); navigate(loginPath) }}><Icon name="logout" />Log out</button>
+            <button type="button" className="profile-logout" onClick={() => navigate(loginPath, { state:{ signOut:true } })}><Icon name="logout" />Log out</button>
           </div>
         </div>
       </div>

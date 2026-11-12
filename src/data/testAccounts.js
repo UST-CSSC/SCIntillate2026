@@ -9,9 +9,11 @@ export const testAccounts = [
   { email: 'pro@example.com', actor: 1, role: 'P.R.O. Office Staff', officeId: 'publicRelations', canApprove: true },
   { email: 'chiefofstaff@example.com', actor: 1, role: 'Chief-of-Staff Office Staff', officeId: 'chiefOfStaff', canApprove: true },
   { email: 'auditor@example.com', actor: 1, role: 'Auditor Office Staff', officeId: 'auditor', canApprove: true },
-  // OPRES / OIVP staff act as project heads only: no approval-request forms and no View Approvals tab.
+  // OPRES / OIVP / OSEC / OASSEC staff act as project heads only: no approval-request forms and no View Approvals tab.
   { email: 'opres@example.com', actor: 1, role: 'OPRES Staff', officeId: 'presidentStaff', canApprove: false, viewApprovals: false },
   { email: 'oivp@example.com', actor: 1, role: 'OIVP Staff', officeId: 'internalVicePresidentStaff', canApprove: false, viewApprovals: false },
+  { email: 'osec@example.com', actor: 1, role: 'OSEC Staff', officeId: 'secretaryStaff', canApprove: false, viewApprovals: false },
+  { email: 'oassec@example.com', actor: 1, role: 'OASSEC Staff', officeId: 'assistantSecretaryStaff', canApprove: false, viewApprovals: false },
   { email: 'president@example.com', actor: 2, role: 'President', officeId: 'president', canApprove: true },
   { email: 'secretary@example.com', actor: 3, role: 'Secretary', officeId: 'secretary', canApprove: true, canEncode: true },
 ]

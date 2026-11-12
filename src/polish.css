@@ -1,8 +1,8 @@
 .sidebar { padding-left:16px; padding-right:0; }
 .sidebar nav>button,.sidebar .logout { width:100%; margin-left:0; min-height:44px; padding:10px 18px; gap:12px; border:0; border-radius:var(--radius-control) 0 0 var(--radius-control); display:flex; align-items:center; justify-content:flex-start; line-height:1.4; }
 .sidebar .nav-icon,.sidebar .logout>.system-icon { width:24px; height:24px; flex-shrink:0; }
-.sidebar .logout { background:transparent; color:var(--text-muted); }
-.sidebar .logout:hover,.sidebar .logout:focus-visible { background:var(--brand-100); color:var(--brand-900); }
+.sidebar .logout { background:var(--accent-soft); color:var(--brand-900); }
+.sidebar .logout:hover,.sidebar .logout:focus-visible { background:var(--accent); color:var(--brand-900); }
 .sidebar nav>button:focus-visible,.sidebar .logout:focus-visible { outline:2px solid var(--brand-900); outline-offset:-3px; }
 .sidebar nav>button.active:hover { background:var(--brand-100); }
 

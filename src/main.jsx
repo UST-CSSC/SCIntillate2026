@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import App from './App.jsx'
 import './index.css'
 import './theme.css'
@@ -10,11 +10,12 @@ import './moodboard.css'
 import './submission.css'
 import './polish.css'
 
+// A data router is what lets the Submit Project page block navigation (useBlocker).
+const router = createBrowserRouter([{ path: '*', element: <App /> }])
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </React.StrictMode>,
 )
 

@@ -4,23 +4,26 @@
  --font-label:'Garet',var(--font-ui);
  --accent:#ffcc34; --accent-soft:#fce493;
  --brand-900:#295281; --brand-700:#295281; --brand-600:#5b8bc3; --brand-100:#add8ff;
- --surface:#fff; --canvas:#f3f9ff; --surface-muted:#f3f9ff;
+ /* Panels use the moodboard's #f3f9ff; the page sits one step toward #add8ff so panels stay distinct from it. */
+ --surface:#f3f9ff; --canvas:#e0efff; --surface-muted:#e0efff;
  --text:#213b59; --text-muted:#4b627c; --line:#b9cfe4;
  --danger:#b42318; --danger-bg:#fef0ee; --success:#167048; --success-bg:#e8f5ee; --warning:#8a5700; --warning-bg:#fce493;
  --border-default:var(--line); --border-panel:var(--line); --border-soft:var(--line); --border-hover:#8098aa; --border-focus:var(--brand-600); --border-error:var(--danger); --border-disabled:var(--line);
  --mint:var(--brand-700); --purple:var(--brand-700); --teal:var(--brand-900); --gray:var(--surface-muted);
+ --brand-950:#1b3a5e; --on-brand:#fff; --cancelled:#7a838e; --cancelled-bg:#f2f3f5;
+ --shadow-soft:#0001; --shadow-medium:#0002; --shadow-strong:#0003; --scrim:#000a;
  --radius-control:8px; --radius-card:12px; --radius-modal:16px;
  font-family:var(--font-ui); color:var(--text); background:var(--canvas);
 }
 body { color:var(--text); }
 .app-shell { background:var(--canvas); }
-.app-header { background:var(--brand-900); color:white; }
+.app-header { background:var(--brand-900); color:var(--on-brand); }
 .brand-circle { background:transparent; border:0; border-radius:0; }
 .brand-circle .council-logo { width:100%; height:100%; object-fit:contain; }
-.profile { background:rgba(255,255,255,.08); color:white; border-color:rgba(255,255,255,.25); }
-.notification-button { color:white; }
+.profile { background:color-mix(in srgb,var(--on-brand) 8%,transparent); color:var(--on-brand); border-color:color-mix(in srgb,var(--on-brand) 25%,transparent); }
+.notification-button { color:var(--on-brand); }
 .notification-unread { background:var(--surface); }
-.notification-button:hover { background:rgba(255,255,255,.1); }
+.notification-button:hover { background:color-mix(in srgb,var(--on-brand) 10%,transparent); }
 .sidebar { background:var(--surface); border-right:1px solid var(--line); color:var(--text-muted); }
 .sidebar nav>button { border-radius:var(--radius-control) 0 0 var(--radius-control); }
 .sidebar nav>button.active { background:var(--brand-100); color:var(--brand-700); font-weight:600; }
@@ -31,7 +34,7 @@ body { color:var(--text); }
 .stats>div,.project-card,.approval-card { background:var(--surface); border:1px solid var(--line); }
 .card-information { border-bottom-color:var(--line); }
 .filter-tabs button { background:var(--surface-muted); color:var(--text-muted); }
-.filter-tabs button.selected { background:var(--brand-700); color:white; }
+.filter-tabs button.selected { background:var(--brand-700); color:var(--on-brand); }
 .search-box { background:var(--surface); border-color:var(--line); }
 .search-box input::placeholder,input::placeholder,textarea::placeholder { color:var(--text-muted); }
 .office-chips>span { background:var(--surface-muted); color:var(--text-muted); }
@@ -43,7 +46,7 @@ body { color:var(--text); }
 .status-needs-attention { background:var(--danger-bg); color:var(--danger); }
 .status-approved { background:var(--success-bg); color:var(--success); }
 .status-cancelled { background:var(--surface-muted); color:var(--text-muted); }
-.design-button,.design-button.mint,.design-button.blue,.design-button.green,.login-submit { background:var(--brand-700); color:white; border:1px solid var(--brand-700); font-weight:600; }
+.design-button,.design-button.mint,.design-button.blue,.design-button.green,.login-submit { background:var(--brand-700); color:var(--on-brand); border:1px solid var(--brand-700); font-weight:600; }
 .design-button.gray,.design-button.lavender,.design-button.magenta,.design-button.blush,.design-button.pale-blue,.design-button.pale-green { background:var(--surface); color:var(--brand-900); border-color:var(--line); }
 .design-button.pink,.design-button.red { background:var(--danger-bg); color:var(--danger); border-color:var(--danger); }
 .form-actions .design-button.pink { color:var(--brand-900); background:var(--surface); border-color:var(--line); }
@@ -64,13 +67,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .pipeline-section .detail-hint,.detail-hint { color:var(--text-muted); }
 .own-message>div,.revision-office { background:var(--brand-100); color:var(--text); border-color:var(--line); }
 .revision-heading,.logs-modal>h2,.logs-heading { background:var(--surface-muted); color:var(--brand-900); border-color:var(--line); }
-.reply-form>button { background:var(--brand-700); color:white; }
+.reply-form>button { background:var(--brand-700); color:var(--on-brand); }
 .login-screen { background:linear-gradient(to right,var(--surface) 42.5694%,var(--brand-100) 42.5694%); }
 .login-brand { color:var(--brand-900); }
-.login-media { opacity:.35; }
 
 
-.modal-shade,.long-screen .modal-shade,.login-screen .modal-shade { inset:0; z-index:100; padding:24px; overflow:hidden; background:rgba(41,82,129,.48); }
+.modal-shade,.long-screen .modal-shade,.login-screen .modal-shade { inset:0; z-index:100; padding:24px; overflow:hidden; background:color-mix(in srgb,var(--brand-900) 48%,transparent); }
 .modal-panel,.long-screen .revisions-modal,.request-main .revisions-modal { position:relative; inset:auto; margin:0; max-width:100%; max-height:calc(100dvh - 48px); overflow-y:auto; overflow-x:hidden; border:1px solid var(--line); border-radius:var(--radius-modal); background:var(--surface); }
 .modal-panel { padding:28px; }
 .modal-panel:has(>.modal-close) { padding-top:60px; }
@@ -102,7 +104,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .month-grid { height:clamp(400px,calc(100dvh - 318px),560px); min-height:0; grid-template-rows:repeat(var(--week-count),minmax(0,1fr)); }
 .month-day,.month-empty { min-height:0; }
 .month-day { gap:4px; padding:7px; }
-.login-media { opacity:1; padding:clamp(48px,8vw,150px); }
 .detail-row,.office-request { border-color:var(--line); }
 .detail-row a,.remarks-link,.agenda-event>.agenda-open { color:var(--brand-700); }
 .office-request>button { background:var(--brand-700); }

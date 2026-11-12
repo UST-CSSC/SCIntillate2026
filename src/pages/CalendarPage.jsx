@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {useLocation,useNavigate} from 'react-router-dom'
 import useActor from '../hooks/useActor'
 import {Shell,Modal} from '../components/DesignUI'
+import Icon from '../components/Icon'
 import {useAppState,timeLabel} from '../state/AppState'
 import {calendarEntries,entriesOnDate,dateKey,monthKey} from '../utils/calendarEvents'
 import {venueCatalog,venueKey,venuesRelated,venueUsageLabels} from '../utils/venues'
@@ -35,14 +36,14 @@ export default function CalendarPage() {
    <div className="calendar-color-legend" aria-label="Event statuses"><span>Color Legend:</span><div>{[['approved','Approved'],['pending','Pending'],['needs-attention','Needs Attention'],['logistics','Ingress/Egress']].map(([status,label])=><span key={status} className={`calendar-fill-${status}`}>{label}</span>)}</div></div>
   </section>
   <div className="calendar-month-container"><div className="figma-calendar">
-   <header className="figma-calendar-header"><h2 aria-live="polite">{first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><div className="figma-calendar-navigation"><button className="calendar-today" onClick={selectToday}>Today</button><button aria-label="Previous year" onClick={()=>changeMonth(-12)}>«</button><button aria-label="Previous month" onClick={()=>changeMonth(-1)}>&lt;</button><button aria-label="Next month" onClick={()=>changeMonth(1)}>&gt;</button><button aria-label="Next year" onClick={()=>changeMonth(12)}>»</button></div></header>
+   <header className="figma-calendar-header"><h2 aria-live="polite">{first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><div className="figma-calendar-navigation"><button className="calendar-today" onClick={selectToday}>Today</button><button aria-label="Previous year" onClick={()=>changeMonth(-12)}><span className="calendar-double-icon"><Icon name="left"/><Icon name="left"/></span></button><button aria-label="Previous month" onClick={()=>changeMonth(-1)}><Icon name="left"/></button><button aria-label="Next month" onClick={()=>changeMonth(1)}><Icon name="right"/></button><button aria-label="Next year" onClick={()=>changeMonth(12)}><span className="calendar-double-icon"><Icon name="right"/><Icon name="right"/></span></button></div></header>
    <div className="figma-calendar-weekdays">{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(day=><span key={day}>{day}</span>)}</div>
    <div className="figma-calendar-grid" style={{'--week-count':slots.length/7}}>{slots.map((day,index)=>{
     if(day<1||day>count)return <div className="figma-calendar-empty" key={index} aria-hidden="true"/>
     const date=`${month}-${String(day).padStart(2,'0')}`,items=entriesOnDate(entries,date),isToday=date===today
     return <div key={date} className={`figma-calendar-day${index%7===0||index%7===6?' is-weekend':''}`} onClick={()=>setSelected(date)}>
      <button className={`calendar-day-select${isToday?' is-today':''}`} aria-label={`${new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}, ${items.length} events`} aria-pressed={selected===date} aria-current={isToday?'date':undefined} onClick={()=>setSelected(date)}>{day}</button>
-     <div className="figma-calendar-events">{items.map(entry=><button key={entry.key} className={`figma-calendar-event calendar-fill-${entryStatus(entry)}`} title={`${entryTime(entry)} · #${entry.project.projectNo}: ${entryTitle(entry)}${entry.project.venue?` · ${entry.project.venue}`:''}`} aria-label={`${entryTitle(entry)}, ${entryTime(entry)}, ${entry.project.status}`} onClick={event=>{event.stopPropagation();openProject(entry.project)}}><span>{entryTime(entry)}</span><strong>#{entry.project.projectNo}: {entryTitle(entry)}</strong></button>)}</div>
+     <div className="figma-calendar-events">{items.map(entry=><button key={entry.key} className={`figma-calendar-event calendar-fill-${entryStatus(entry)}`} title={`${entryTime(entry)} · #${entry.project.projectNo}: ${entryTitle(entry)}${entry.project.venue?` · ${entry.project.venue}`:''}`} aria-label={`${entryTitle(entry)}, ${entryTime(entry)}, ${entry.project.status}`} onClick={event=>{event.stopPropagation();openProject(entry.project)}}><strong>{entryTitle(entry)}</strong><span>{entryTime(entry)}</span></button>)}</div>
     </div>
    })}</div>
   </div></div>

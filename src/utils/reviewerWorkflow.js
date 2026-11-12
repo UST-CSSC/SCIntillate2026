@@ -1,6 +1,6 @@
 import { assignedOffice, canApproveAs } from './officePermissions.js'
 export { canApproveAs } from './officePermissions.js'
-import { approvalOffices, approvalChecks, approvalWorkflow } from './approvalProgress.js'
+import { approvalOffices, approvalChecks, approvalWorkflow, awaitingPresidentDecision } from './approvalProgress.js'
 export const approverRoles = {
  2:[{id:'president',label:'President',button:'Click if you’re PRESIDENT'},{id:'internalVicePresident',label:'Internal Vice President',button:'Click if you’re IVP'}],
  3:[{id:'secretary',label:'Secretary',button:'Click if you’re SECRETARY'},{id:'assistantSecretary',label:'Assistant Secretary',button:'Click if you’re Asst. SECRETARY'}]
@@ -23,12 +23,12 @@ export function reviewerStatus(project,actor) {
 }
 export function reviewerReceived(project,actor) {
  const id=reviewerStep(actor),workflow=approvalWorkflow(project)
- return workflow.isRequired(id) && (project.status==='CANCELLED'||workflow.checks[id]||workflow.canApprove(id)||!!project.reviews?.[id]?.receivedAt)
+ return workflow.isRequired(id) && (project.status==='CANCELLED'||workflow.checks[id]||workflow.canApprove(id)||!!project.reviews?.[id]?.receivedAt||(id==='president'&&awaitingPresidentDecision(project)))
 }
 export function reviewerDate(project,actor,kind) {
  const id=canEncode(actor)&&(encodingReady(project)||project.reviews?.eReserve?.resolvedAt)?'eReserve':reviewerStep(actor)
  if(kind==='resolvedAt'&&!approvalChecks(project)[id])return ''
- return project.reviews?.[id]?.[kind] || (id==='secretary'&&kind==='receivedAt'?project.createdAt:'')
+ return project.reviews?.[id]?.[kind] || (id==='secretary'&&kind==='receivedAt'?project.createdAt:id==='president'&&kind==='receivedAt'?project.disapproval?.at||'':'')
 }
 export function availableReviewerNotices(project) {
  if(project.status==='CANCELLED')return []

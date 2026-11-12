@@ -5,8 +5,11 @@ SCIntillate is a frontend project and approval management system for the UST Col
 ## Implemented features
 
 - Shared demo login with actor-specific interfaces and assigned-office approval permissions.
-- Three-step project submission, editing, cancellation and deletion.
-- Ingress, activity and egress schedules with local venue-conflict checks.
+- Three-step project submission, editing and cancellation. Submitting edited project details asks for confirmation first. A Secretary disapproval returns a project for revision and asks the President to cancel or continue it.
+- One proposed schedule with ingress, activity and egress rows (adding an ingress row also adds matching activity and egress rows), 12-hour time selectors and local venue-conflict checks.
+- Office request forms from the SRS, defined in `src/data/requestForms.js`. The tracker template links are not connected yet. Offices with two forms (EVP and PRO) approve each requested form separately; the office is approved once every requested form is. Each form has its own remarks thread and its own project-head/office agreement, and a form can be approved only once both sides agree on it. In the Project Details pipeline these offices show "x of 2 Forms Approved" and list each form on its own row with its status and a Remarks button; their remarks window has one tab per form. Office remarks reopen only that form. Remarks left for the whole office before this change appear in every form's thread.
+- A fading five-photo slideshow on the login page. Every image in `src/assets/login-slides/` is shown, in file-name order and in any image format; add, remove or rename files there to change the slides.
+- A 30-working-day processing period (Monday to Saturday, excluding Sundays). Non-working holidays are added to `nonWorkingDates` in `src/utils/workingDays.js`.
 - Office request forms, approval tracking, remarks and approval logs. Each new approval requires agreement from the project head and the reviewing office.
 - Secretary AAF uploads with browser-local file storage and project-head downloads after E-Reserve approval.
 - Activity calendar with venue filtering, public/private venue labels, whole/partition matching, and ingress/activity/egress entries.
@@ -18,11 +21,11 @@ SCIntillate is a frontend project and approval management system for the UST Col
 
 Actor 1 covers staff and other users; Actor 2 covers the President/VP office and authorized staff; Actor 3 covers the Secretary’s office. Staff approvals record the assigned office, entered approver name and signed-in demo email.
 
-OPRES Staff (`opres@example.com`) and OIVP Staff (`oivp@example.com`) are Actor 1 project heads with no approval-request forms, so they have no View Approvals tab. Project folder links must be Google Drive folder links (`https://drive.google.com/drive/folders/…`); the dashboard pipeline shows only the offices a project requires.
+OPRES Staff (`opres@example.com`), OIVP Staff (`oivp@example.com`), OSEC Staff (`osec@example.com`) and OASSEC Staff (`oassec@example.com`) are Actor 1 project heads with no approval-request forms, so they have no View Approvals tab. Project folder links must be Google Drive folder links (`https://drive.google.com/drive/folders/…`); the dashboard pipeline shows only the offices a project requires.
 
-President and IVP use the President email and select their role after login. Secretary and Assistant Secretary use the Secretary email and select their role after login. President/IVP and Secretariat accounts cannot create projects. The other office accounts can create projects and act as project heads for their own records. Personal dashboards include the Needs Attention filter and show only the creator’s projects; the samples belong to the project-head demo account. Drafts are stored separately for each account.
+President and IVP use the President email and select their role after login. Secretary and Assistant Secretary use the Secretary email and select their role after login. President/IVP and Secretariat accounts cannot create projects. The other office accounts can create projects and act as project heads for their own records. Personal dashboards include the Needs Attention filter and show only the creator’s projects; the samples belong to the project-head demo account. Unsubmitted drafts are kept only while the form is open: leaving Submit Project before the final step prompts that progress will be lost, and a draft cannot be resumed later.
 
-Approval follows Secretary → requested service offices in parallel (EVP, Treasurer, Assistant Treasurer, PRO, Chief-of-Staff) → Auditor → President/IVP → E-Reserve. Offices marked No are excluded from the required approval count. Each office has its own pipeline entry, dates and remarks; the five service offices remain parallel reviews. Secretary has a For Encoding dashboard filter.
+Approval follows Secretary → requested service offices in parallel (EVP, Treasurer, Assistant Treasurer, PRO, Chief-of-Staff) → Auditor → President/IVP → E-Reserve. Projects tagged FOR INTERNAL omit the E-Reserve stage and finish at the President/IVP. Offices marked No are excluded from the required approval count. Each office has its own pipeline entry, dates and remarks; the five service offices remain parallel reviews. Secretary has a For Encoding dashboard filter.
 
 Three labeled sample projects are defined in `src/data/sampleEvents.js`. Demo accounts are defined in `src/data/testAccounts.js` and are intended for this private frontend release. Document template links and the Activity Approval Form currently open local placeholder pages; replace them in `src/data/templateDocuments.js` when the real files are available.
 

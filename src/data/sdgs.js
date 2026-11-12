@@ -1,0 +1,3 @@
+// Projects store the id ('SDG 4'); the name and icon are looked up for display.
+const names = ['No Poverty','Zero Hunger','Good Health and Well-Being','Quality Education','Gender Equality','Clean Water and Sanitation','Affordable and Clean Energy','Decent Work and Economic Growth','Industry, Innovation and Infrastructure','Reduced Inequalities','Sustainable Cities and Communities','Responsible Consumption and Production','Climate Action','Life Below Water','Life on Land','Peace, Justice and Strong Institutions','Partnerships for the Goals']
+export const sdgs = names.map((name, i) => ({ id:`SDG ${i + 1}`, name, icon:`/assets/sdg/sdg-${i + 1}.png` }))

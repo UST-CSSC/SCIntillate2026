@@ -30,15 +30,12 @@ input[type=checkbox],input[type=radio] { accent-color:var(--brand-900); }
 .login-screen .login-submit:hover { background:var(--accent-soft); }
 .login-screen .signup-link { font-size:14px; line-height:1.5; }
 .login-screen .signup-link button { color:var(--brand-900); font-weight:600; }
-.login-screen .login-media { position:absolute; left:52%; top:50%; transform:translateY(-50%); width:38%; height:70vh; object-fit:contain; opacity:.3; }
 .login-error { color:var(--danger); margin:0; font-size:14px; line-height:1.4; }
-@media(max-width:760px) { .login-screen { background:var(--canvas); padding:24px; }.login-screen>.login-brand,.login-screen>h1,.login-screen>.login-intro,.login-screen>.signup-link,.login-screen>form { width:100%;max-width:440px; }.login-screen .login-media { display:none; } }
+@media(max-width:760px) { .login-screen { background:var(--canvas); padding:24px; }.login-screen>.login-brand,.login-screen>h1,.login-screen>.login-intro,.login-screen>.signup-link,.login-screen>form { width:100%;max-width:440px; } }
 
 .login-institution { display:block; font-family:var(--font-label); font-size:13px; line-height:1.5; font-weight:500; color:var(--text-muted); }
 .login-screen .password-control input { height:100%; min-height:44px; width:100%; background:transparent; padding:10px 48px 10px 14px; }
 .login-screen .password-control button { width:44px; min-height:44px; }
 .login-screen .login-institution { letter-spacing:0; }
 
-.sidebar .logout { background:transparent; border-color:transparent; color:var(--text-muted); }
-.sidebar .logout:hover { background:var(--brand-100); color:var(--brand-900); }
 .profile>span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

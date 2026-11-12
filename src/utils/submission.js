@@ -1,10 +1,15 @@
 import {venueError,venuesRelated} from './venues.js'
+import {addWorkingDays} from './workingDays.js'
 export const scheduleGroups=['ingress','activity','egress']
 export const scheduleLabels={ingress:'Ingress Schedule',activity:'Activity Schedule',egress:'Egress Schedule'}
 export const emptyScheduleRow=()=>({startDate:'',endDate:'',startTime:'',endTime:''})
-export const blankSchedules=()=>Object.fromEntries(scheduleGroups.map(group=>[group,Array.from({length:3},emptyScheduleRow)]))
+export const blankSchedules=()=>Object.fromEntries(scheduleGroups.map(group=>[group,[emptyScheduleRow()]]))
+// SRS 2.3: adding an Ingress row also inserts matching Activity and Egress rows.
+export const addScheduleRow=(schedules,group)=>{const groups=group==='ingress'?scheduleGroups:[group];return {...schedules,...Object.fromEntries(groups.map(name=>[name,[...schedules[name],emptyScheduleRow()]]))}}
+// The first row of each section is required, so it cannot be deleted.
+export const removeScheduleRow=(schedules,group,index)=>index<1?schedules:{...schedules,[group]:schedules[group].filter((_,i)=>i!==index)}
 export function projectSchedules(project){
- if(project.schedules)return Object.fromEntries(scheduleGroups.map(group=>[group,Array.from({length:Math.max(3,project.schedules[group]?.length||0)},(_,i)=>({...emptyScheduleRow(),...project.schedules[group]?.[i]}))]))
+ if(project.schedules)return Object.fromEntries(scheduleGroups.map(group=>[group,Array.from({length:Math.max(1,project.schedules[group]?.length||0)},(_,i)=>({...emptyScheduleRow(),...project.schedules[group]?.[i]}))]))
  const rows=blankSchedules()
  if(project.startDate)rows.activity[0]={startDate:project.startDate,endDate:project.endDate||project.startDate,startTime:project.startTime||'',endTime:project.endTime||project.startEndTime||''}
  return rows
@@ -16,11 +21,30 @@ export function initialError(d){
  return ''
 }
 const range=row=>[new Date(`${row.startDate}T${row.startTime}`).getTime(),new Date(`${row.endDate}T${row.endTime}`).getTime()]
+const rowUsed=row=>Object.values(row||{}).some(Boolean)
+// The window runs from first submission, so editing a saved project does not move its deadline.
+export function processingWindow(d,now=new Date()){
+ const deadline=addWorkingDays(d.createdAt||now),earliest=filledRows(projectSchedules(d)).map(row=>row.startDate).filter(Boolean).sort()[0]||''
+ return {deadline,earliest,short:!!earliest&&earliest<=deadline}
+}
+export const to12Hour=value=>{
+ const match=/^(\d{1,2}):(\d{2})/.exec(value||'')
+ if(!match)return {hour:'',minute:'',period:''}
+ const hour=Number(match[1])
+ return {hour:String(hour%12||12),minute:match[2],period:hour<12?'AM':'PM'}
+}
+export const to24Hour=({hour,minute,period})=>`${String(Number(hour)%12+(period==='PM'?12:0)).padStart(2,'0')}:${minute}`
+export const sortSdgs=sdgs=>[...(sdgs||[])].sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')))
+// Choosing the exclusive option clears the rest; choosing anything else clears the exclusive option.
+export const exclusiveChoice=(next,previous,option)=>next.includes(option)&&!previous.includes(option)?[option]:next.filter(value=>value!==option)
 export function scheduleError(d,projects=[]){
  if(!d.venue?.trim()||!d.nature?.length||!d.flags?.length)return 'Please fill out all required input fields in order to proceed to the next step.'
  const metadataError=venueError(d,projects);if(metadataError)return metadataError
  const schedules=projectSchedules(d),rows=filledRows(schedules)
- for(const group of scheduleGroups)if(!rows.some(row=>row.group===group))return `Enter at least one complete row for ${scheduleLabels[group]}.`
+ // Checked before row completeness so the prompt appears as soon as a date inside the period is entered.
+ const processing=processingWindow(d)
+ if(processing.short)return `Proposed schedules must start after the 30-working-day processing period ends on ${new Date(`${processing.deadline}T12:00:00`).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Please change the date.`
+ for(const group of scheduleGroups)if(!rowUsed(schedules[group][0]))return `Enter a complete ${scheduleLabels[group]} row.`
  for(const row of rows){if(['startDate','endDate','startTime','endTime'].some(key=>!row[key]))return `Complete all four fields in each used ${scheduleLabels[row.group]} row.`;const [start,end]=range(row);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return 'Each schedule must end after it starts.'}
  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const [a,b]=range(rows[i]),[c,e]=range(rows[j]);if(a<e&&b>c)return 'Schedule rows overlap. Please adjust the date and time.'}
  for(const project of projects){if(project.id===d.id||project.status==='CANCELLED'||!venuesRelated(project.venue,d.venue,[d,...projects]))continue;for(const occupied of filledRows(projectSchedules(project))){const [a,b]=range(occupied);if(rows.some(row=>{const[c,e]=range(row);return c<b&&e>a}))return 'Chosen date and time is unavailable. Please change the project’s date and time in order to proceed to the next step.'}}
@@ -42,6 +66,14 @@ export function driveFolderUrl(value) {
   if(url.hostname!=='drive.google.com')return ''
   const id=url.pathname.match(/^\/drive\/(?:u\/\d+\/)?folders\/([\w-]{10,})\/?$/)?.[1]
   return id?`https://drive.google.com/drive/folders/${id}`:''
+ } catch { return '' }
+}
+export function googleFileUrl(value){
+ try {
+  const raw=String(value||'').trim()
+  if(!raw)return ''
+  const url=new URL(/^https?:\/\//i.test(raw)?raw:`https://${raw}`)
+  return ['docs.google.com','drive.google.com'].includes(url.hostname)?url.href:''
  } catch { return '' }
 }
 export const folderLinkMessage='Enter a Google Drive folder link, e.g. https://drive.google.com/drive/folders/…'
