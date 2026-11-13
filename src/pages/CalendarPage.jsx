@@ -12,7 +12,7 @@ const entryTime = entry => entry.startTime ? `${timeLabel(entry.startTime)}${ent
 const entryTitle = entry => entry.group==='activity' ? entry.project.title : entry.group.toUpperCase()
 const entryStatus = entry => entry.group==='activity' ? statusClass(entry.project.status) : 'logistics'
 export default function CalendarPage() {
- const {href}=useActor(),{projects}=useAppState(),{state}=useLocation(),navigate=useNavigate()
+ const {href}=useActor(),{projects}=useAppState(),{state,pathname}=useLocation(),navigate=useNavigate()
  const initialMonth=state?.month||projects.find(p=>p.status!=='CANCELLED'&&p.startDate)?.startDate.slice(0,7)||monthKey(new Date())
  const [month,setMonth]=useState(initialMonth),[selected,setSelected]=useState(state?.date||null),[venue,setVenue]=useState('')
  const [year,monthNumber]=month.split('-').map(Number),first=new Date(year,monthNumber-1,1),count=new Date(year,monthNumber,0).getDate()
@@ -22,7 +22,8 @@ export default function CalendarPage() {
  const events=selected?entriesOnDate(entries,selected):[]
  const changeMonth=amount=>{setMonth(monthKey(new Date(year,monthNumber-1+amount,1)));setSelected(null)}
  const selectToday=()=>{setMonth(today.slice(0,7));setSelected(today)}
- const openProject=project=>navigate(href(`/project/${project.id}`))
+ // Returning with Back shows the same month without reopening the day's events.
+ const openProject=project=>{navigate(pathname,{replace:true,state:{month}});navigate(href(`/project/${project.id}`))}
  return <Shell className="calendar-main"><section className="activity-calendar" aria-label="Activity Calendar">
   <h1 className="activity-calendar-title">Activity Calendar</h1>
   <section className="calendar-venue-details" aria-labelledby="venue-details-heading">

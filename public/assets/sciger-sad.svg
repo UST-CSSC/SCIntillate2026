@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="sciger-title">
+  <title id="sciger-title">Sad Sciger mascot</title>
+  <!-- Sad Sciger mascot head for error pages. Transparent background. -->
+  <defs>
+    <clipPath id="sciger-head"><ellipse cx="256" cy="272" rx="160" ry="144"/></clipPath>
+  </defs>
+  <g stroke="#295281" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -20)">
+    <!-- Fluffy cheek ruff: outlined tufts first, then fills, so the tufts read as one shape -->
+    <g fill="#A9D4FB" stroke-width="20">
+      <circle cx="94" cy="264" r="32"/><circle cx="88" cy="300" r="34"/><circle cx="101" cy="354" r="34"/><circle cx="137" cy="399" r="34"/><circle cx="192" cy="429" r="34"/><circle cx="256" cy="440" r="34"/><circle cx="320" cy="429" r="34"/><circle cx="375" cy="399" r="34"/><circle cx="411" cy="354" r="34"/><circle cx="424" cy="300" r="34"/><circle cx="418" cy="264" r="32"/>
+    </g>
+    <g fill="#A9D4FB" stroke="none">
+      <circle cx="94" cy="264" r="32"/><circle cx="88" cy="300" r="34"/><circle cx="101" cy="354" r="34"/><circle cx="137" cy="399" r="34"/><circle cx="192" cy="429" r="34"/><circle cx="256" cy="440" r="34"/><circle cx="320" cy="429" r="34"/><circle cx="375" cy="399" r="34"/><circle cx="411" cy="354" r="34"/><circle cx="424" cy="300" r="34"/><circle cx="418" cy="264" r="32"/>
+    </g>
+    <!-- Ears -->
+    <circle cx="142" cy="150" r="50" fill="#C4E4FF" stroke-width="10"/>
+    <circle cx="370" cy="150" r="50" fill="#C4E4FF" stroke-width="10"/>
+    <circle cx="146" cy="156" r="26" fill="#FFFFFF" stroke="none"/>
+    <circle cx="366" cy="156" r="26" fill="#FFFFFF" stroke="none"/>
+    <!-- Hair tuft -->
+    <path d="M222 140 C224 112 240 104 250 86 C258 104 270 102 284 92 C290 112 292 126 290 142 Z" fill="#C4E4FF" stroke-width="10"/>
+    <!-- Head with soft shading at the rim -->
+    <ellipse cx="256" cy="272" rx="160" ry="144" fill="#A9D4FB" stroke="none"/>
+    <g clip-path="url(#sciger-head)" stroke="none">
+      <ellipse cx="256" cy="258" rx="150" ry="128" fill="#C4E4FF"/>
+      <!-- Stripes -->
+      <g fill="#4A8FD8">
+        <path d="M94 262 Q140 256 166 276 Q134 274 96 288 Z"/>
+        <path d="M98 308 Q138 300 160 316 Q132 318 100 332 Z"/>
+        <path d="M418 262 Q372 256 346 276 Q378 274 416 288 Z"/>
+        <path d="M414 308 Q374 300 352 316 Q380 318 412 332 Z"/>
+        <path d="M232 128 Q244 150 256 158 Q268 150 280 128 Q268 138 256 140 Q244 138 232 128 Z"/>
+      </g>
+      <!-- Goggle strap -->
+      <rect x="90" y="160" width="332" height="22" fill="#FFFFFF" stroke="#295281" stroke-width="6"/>
+    </g>
+    <ellipse cx="256" cy="272" rx="160" ry="144" fill="none" stroke-width="10"/>
+    <!-- White eye patches -->
+    <ellipse cx="206" cy="266" rx="54" ry="48" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="306" cy="266" rx="54" ry="48" fill="#FFFFFF" stroke="none"/>
+    <!-- Muzzle: outlines first, then fills, so the shapes read as one -->
+    <g stroke-width="12">
+      <circle cx="230" cy="334" r="38" fill="#FFFFFF"/>
+      <circle cx="282" cy="334" r="38" fill="#FFFFFF"/>
+      <ellipse cx="256" cy="366" rx="34" ry="22" fill="#FFFFFF"/>
+    </g>
+    <g fill="#FFFFFF" stroke="none">
+      <circle cx="230" cy="334" r="35"/>
+      <circle cx="282" cy="334" r="35"/>
+      <ellipse cx="256" cy="366" rx="31" ry="19"/>
+    </g>
+    <!-- Goggles on the forehead -->
+    <g stroke-width="12">
+      <ellipse cx="204" cy="170" rx="58" ry="32" fill="#FFFFFF"/>
+      <ellipse cx="308" cy="170" rx="58" ry="32" fill="#FFFFFF"/>
+      <rect x="236" y="154" width="40" height="30" fill="#FFFFFF"/>
+    </g>
+    <g fill="#FFFFFF" stroke="none">
+      <ellipse cx="204" cy="170" rx="55" ry="29"/>
+      <ellipse cx="308" cy="170" rx="55" ry="29"/>
+      <rect x="230" y="157" width="52" height="24"/>
+    </g>
+    <ellipse cx="204" cy="170" rx="42" ry="19" fill="#E3F1FF" stroke-width="5"/>
+    <ellipse cx="308" cy="170" rx="42" ry="19" fill="#E3F1FF" stroke-width="5"/>
+    <path d="M178 164 L196 158 M282 164 L300 158" stroke="#FFFFFF" stroke-width="6"/>
+    <!-- Sad eyebrows: inner ends raised -->
+    <path d="M178 238 Q204 230 232 216" fill="none" stroke-width="9"/>
+    <path d="M334 238 Q308 230 280 216" fill="none" stroke-width="9"/>
+    <!-- Eyes looking down, glossy -->
+    <ellipse cx="210" cy="282" rx="29" ry="32" fill="#1E3D63" stroke-width="6"/>
+    <ellipse cx="302" cy="282" rx="29" ry="32" fill="#1E3D63" stroke-width="6"/>
+    <circle cx="210" cy="291" r="21" fill="#3F86D8" stroke="none"/>
+    <circle cx="302" cy="291" r="21" fill="#3F86D8" stroke="none"/>
+    <circle cx="210" cy="295" r="10" fill="#142A47" stroke="none"/>
+    <circle cx="302" cy="295" r="10" fill="#142A47" stroke="none"/>
+    <circle cx="219" cy="269" r="9" fill="#FFFFFF" stroke="none"/>
+    <circle cx="311" cy="269" r="9" fill="#FFFFFF" stroke="none"/>
+    <circle cx="201" cy="302" r="4" fill="#FFFFFF" stroke="none"/>
+    <circle cx="293" cy="302" r="4" fill="#FFFFFF" stroke="none"/>
+    <path d="M192 307 Q210 316 228 307 M284 307 Q302 316 320 307" fill="none" stroke="#9FD0FF" stroke-width="4"/>
+    <!-- Tear -->
+    <path d="M178 304 C172 316 170 324 176 328 C182 330 186 324 184 316 Z" fill="#BFE3FF" stroke-width="4"/>
+    <!-- Nose -->
+    <path d="M234 306 Q256 296 278 306 Q282 313 268 323 L261 330 Q256 334 251 330 L244 323 Q230 313 234 306 Z" fill="#E5323B" stroke-width="6"/>
+    <ellipse cx="248" cy="308" rx="6" ry="3" fill="#FFFFFF" stroke="none" opacity=".8"/>
+    <!-- Frown -->
+    <path d="M256 332 L256 344 M236 362 Q256 342 276 362" fill="none" stroke-width="6"/>
+  </g>
+</svg>
