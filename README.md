@@ -51,7 +51,7 @@ npm run build
 npm run preview
 ```
 
-Development needs no environment variables; the frontend uses the local Strapi at `http://localhost:1337`. A deployed build must set `VITE_API_URL` to the Strapi address. Browser-history routes require a fallback to `index.html` if deployed to a static host.
+Development needs no environment variables; the frontend uses the local Strapi at `http://localhost:1337`. A deployed build must set `VITE_API_URL` to the Strapi address. See [DEPLOYMENT.md](DEPLOYMENT.md) for deploying to Vercel, Render, Neon and Cloudinary. Browser-history routes require a fallback to `index.html` if deployed to a static host.
 
 ## Backend (in progress)
 

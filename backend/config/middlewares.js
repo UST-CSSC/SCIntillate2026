@@ -1,8 +1,21 @@
-module.exports = [
+module.exports = ({ env }) => [
   'strapi::logger',
   'strapi::errors',
-  'strapi::security',
-  'strapi::cors',
+  {
+    name: 'strapi::security',
+    config: {
+      contentSecurityPolicy: {
+        useDefaults: true,
+        // Lets the admin panel show photos stored on Cloudinary.
+        directives: { 'img-src': ["'self'", 'data:', 'blob:', 'https://market-assets.strapi.io', 'res.cloudinary.com'], 'media-src': ["'self'", 'data:', 'blob:', 'res.cloudinary.com'] },
+      },
+    },
+  },
+  {
+    name: 'strapi::cors',
+    // Only the website may call the API with users' login cookies. FRONTEND_URL is the deployed website address.
+    config: { origin: env.array('FRONTEND_URL', ['http://localhost:5173']), credentials: true },
+  },
   'strapi::poweredBy',
   'strapi::query',
   'strapi::body',
