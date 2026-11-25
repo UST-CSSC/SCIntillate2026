@@ -2,13 +2,12 @@ import {useEffect,useRef,useState} from 'react'
 import Icon from './Icon'
 import {to12Hour,to24Hour} from '../utils/submission'
 const hourOptions=Array.from({length:12},(_,i)=>String(i+1))
-const minuteOptions=Array.from({length:12},(_,i)=>String(i*5).padStart(2,'0'))
-// Values stay in 24-hour HH:mm for storage and overlap checks. Picking one part fills sensible defaults for the others, so a time is never half-set.
+// Times are picked by the hour and stored as 24-hour HH:00. Picking one part fills a default for the other, so a time is never half-set.
 export function TimeSelect({label,value,onChange}){
- const time=to12Hour(value),minutes=!time.minute||minuteOptions.includes(time.minute)?minuteOptions:[...minuteOptions,time.minute].sort()
- const change=(part,next)=>onChange(next?to24Hour({hour:time.hour||'12',minute:time.minute||'00',period:time.period||'AM',[part]:next}):'')
- const select=(part,name,options)=><select aria-label={`${label} ${name}`} value={time[part]} onChange={e=>change(part,e.target.value)}><option value="">--</option>{options.map(option=><option key={option} value={option}>{option}</option>)}</select>
- return <div className="time-select" role="group" aria-label={label}>{select('hour','hour',hourOptions)}<span aria-hidden="true">:</span>{select('minute','minute',minutes)}{select('period','AM or PM',['AM','PM'])}</div>
+ const time=to12Hour(value)
+ const change=(part,next)=>onChange(next?to24Hour({hour:time.hour||'12',minute:'00',period:time.period||'AM',[part]:next}):'')
+ const select=(part,name,options)=><select aria-label={`${label} ${name}`} value={time[part]} onChange={e=>change(part,e.target.value)}><option value="">--</option>{options.map(option=><option key={option} value={option}>{part==='hour'?`${option}:00`:option}</option>)}</select>
+ return <div className="time-select" role="group" aria-label={label}>{select('hour','hour',hourOptions)}{select('period','AM or PM',['AM','PM'])}</div>
 }
 export function SubmissionProgress({step}){
  const labels=['Initial Information','Logistics & Scheduling','Funding & Office Requests']

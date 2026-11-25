@@ -5,6 +5,12 @@ export const approverRoles = {
  2:[{id:'president',label:'President',button:'Click if you’re PRESIDENT'},{id:'internalVicePresident',label:'Internal Vice President',button:'Click if you’re IVP'}],
  3:[{id:'secretary',label:'Secretary',button:'Click if you’re SECRETARY'},{id:'assistantSecretary',label:'Assistant Secretary',button:'Click if you’re Asst. SECRETARY'}]
 }
+// The app's user profile from a Strapi user, with the approver role chosen after login (President/IVP, Secretary/Asst. Secretary).
+export const userProfile = (account, approverRoleId) => {
+ const profile = { email:account.email, actor:account.actor || 1, role:account.position || '', officeId:account.officeId || undefined, canApprove:!!account.canApprove, canEncode:!!account.canEncode, viewApprovals:account.viewApprovals }
+ const role = approverRoles[profile.actor]?.find(role => role.id === approverRoleId)
+ return role ? { ...profile, approverRole:approverRoleId, role:role.label } : profile
+}
 export const actorFromPath = pathname => pathname.startsWith('/actor-2') ? 2 : pathname.startsWith('/actor-3') ? 3 : 1
 export const actorBase = actor => actor === 1 ? '' : `/actor-${actor}`
 export const reviewerStep = subject => typeof subject === 'object' ? assignedOffice(subject)?.id : subject === 2 ? 'president' : subject === 3 ? 'secretary' : undefined

@@ -11,7 +11,7 @@ import { Shell, DesignButton, Asset } from '../components/DesignUI'
 import { DisapproveProjectModal, PresidentDecisionModal } from '../components/DisapprovalModals'
 import { useAppState, offices, dateLabel, timeLabel } from '../state/AppState'
 import RevisionsChatModal from '../components/RevisionsChatModal'
-import { driveFolderUrl, processingWindow, filledRows, projectSchedules, scheduleGroups, scheduleLabels, sortSdgs } from '../utils/submission'
+import { driveFolderUrl, facebookUrl, processingWindow, filledRows, projectSchedules, scheduleGroups, scheduleLabels, sortSdgs } from '../utils/submission'
 import usePageLoading from '../hooks/usePageLoading'
 import { ProjectDetailsSkeleton } from '../components/Skeletons'
 import ApprovalAuditLogsModal from '../components/ApprovalAuditLogsModal'
@@ -22,6 +22,8 @@ import { requestForms, isFormRequested } from '../data/requestForms'
 
 function Section({ title, children, className = '' }) { return <section className={`detail-section ${className}`}><h2>{title}</h2><div className="section-content">{children}</div></section> }
 function DetailRow({ label, children }) { return <div className="detail-row"><span>{label}</span><div>{children}</div></div> }
+// Projects submitted before the contact fields existed have no contact details.
+const Missing = () => <span className="folder-link-missing">Not provided.</span>
 function FolderLink({ value }) {
  const url = driveFolderUrl(value)
  if (url) return <a className="folder-link" href={url} target="_blank" rel="noopener noreferrer" title="Open the project folder in Google Drive">{value}<span aria-hidden="true"> ↗</span></a>
@@ -54,7 +56,7 @@ export default function ProjectDetailsPage() {
  const requestRow = (o, form) => { const required = requestRequired(o) && isFormRequested(p, form); return <div className="office-request" key={form.id}><span>{form.title}</span>{required && canManage ? <button onClick={() => navigate(`/request-form/${p.id}?office=${encodeURIComponent(o)}&form=${form.id}&role=head`)}><Asset name="b0d60.svg" />Go to Form</button> : <i className={required ? 'request-yes' : 'request-no'}>{required?'Requested':'Not required'}</i>}</div> }
  const canDisapprove = ownStep==='secretary' && !workflow.decisionPending && reviewReady
  return <Shell long className="detail-main"><div className="detail-heading"><h1>Project No. {p.projectNo}</h1><StatusBadge status={p.status} /></div>{!loading&&workflow.decisionPending&&<section className="disapproval-notice" aria-label="Project disapproved"><div><strong>Disapproved by {p.disapproval.by} on {dateLabel(p.disapproval.at)}</strong><p>Reason: {p.disapproval.reason}</p><p>{decide?'Decide whether to cancel this project or let it continue through revision.':'Returned to the Project Head for revision. The President will decide whether to cancel or continue this project.'}</p></div>{decide&&<div className="disapproval-actions"><DesignButton color="red" onClick={()=>setModal('decide-cancel')}>Cancel Project</DesignButton><DesignButton onClick={()=>setModal('decide-continue')}>Continue Project</DesignButton></div>}</section>}{loading ? <ProjectDetailsSkeleton /> : <div className="detail-content detail-grid">
-  <Section title="PROJECT INFORMATION" className="project-info"><DetailRow label="Project Folder Link"><FolderLink value={p.folderLink} /></DetailRow><DetailRow label="Title">{p.title}</DetailRow><DetailRow label="Type of Activity">{p.activityType}</DetailRow><DetailRow label="E-Reserve Encoding?">{p.eReserve}</DetailRow><DetailRow label="Description">{p.description}</DetailRow><DetailRow label="Project Proponents">{p.proponents}</DetailRow><DetailRow label="Expected Participants">{Number(p.participantsCount).toLocaleString()}</DetailRow><DetailRow label="Type of Participants"><Tags items={p.participants} /></DetailRow></Section>
+  <Section title="PROJECT INFORMATION" className="project-info"><DetailRow label="Project Folder Link"><FolderLink value={p.folderLink} /></DetailRow><DetailRow label="Title">{p.title}</DetailRow><DetailRow label="Type of Activity">{p.activityType}</DetailRow><DetailRow label="E-Reserve Encoding?">{p.eReserve}</DetailRow><DetailRow label="Description">{p.description}</DetailRow><DetailRow label="Project Proponents">{p.proponents}</DetailRow><DetailRow label="Project Head Facebook Link">{p.headFacebook?.trim()?<a className="folder-link" href={facebookUrl(p.headFacebook)||undefined} target="_blank" rel="noopener noreferrer" title="Open the project head’s Facebook profile">{p.headFacebook}<span aria-hidden="true"> ↗</span></a>:<Missing/>}</DetailRow><DetailRow label="Project Head Mobile Number">{p.headMobile?.trim()?<a className="folder-link" href={`tel:${p.headMobile.replace(/[\s-]/g,'')}`}>{p.headMobile}</a>:<Missing/>}</DetailRow><DetailRow label="Project Head Email">{p.headEmail?.trim()?<a className="folder-link" href={`mailto:${p.headEmail}`}>{p.headEmail}</a>:<Missing/>}</DetailRow><DetailRow label="Expected Participants">{Number(p.participantsCount).toLocaleString()}</DetailRow><DetailRow label="Type of Participants"><Tags items={p.participants} /></DetailRow></Section>
   
   
   <Section title="APPROVAL PIPELINE" className="pipeline-section"><ApprovalPipeline project={p} onRemarks={showRemarks} onEncoding={()=>setModal('review-encoding')}/><ProjectAAF project={p}/></Section>

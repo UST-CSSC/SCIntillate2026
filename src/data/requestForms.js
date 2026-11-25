@@ -10,14 +10,17 @@ const pick = (key, label, options, multiple, hint, optional) => ({ key, label, o
 const note = (key, label, lines, links, table) => ({ key, label, lines, links, table, type:'note' })
 // A note's table is { title?, head, rows } or a list of them; a string row is a section heading.
 // A list entry that is itself a list stacks its tables in one column. A { title, body } entry is a text panel:
-// body (and a field hint given as a list) is paragraphs of segments (a string, { b } for bold, { href, label } for a link) or { ol:[...] } for a numbered list.
+// body (and a field hint given as a list) is paragraphs of segments (a string, { b } for bold, { href, label } for a link, { scroll, label } for a button to an element id such as a panel's id) or { ol:[...] } for a numbered list.
 // A heading that groups the fields after it; it holds no answer.
 const group = (key, label) => ({ key, label, type:'group' })
+// People to reach for concerns, shown as a collapsible list; it holds no answer.
+const contacts = (key, label, summary, people) => ({ key, label, summary, people, type:'contacts' })
 const staffHint = 'Staff can come from the requesting office. Enter the number still needed.'
 const count = (key, label, max, hint = staffHint) => ({ key, label, max, hint, type:'count' })
 const number = (key, label, hint) => ({ key, label, hint, type:'number' })
 const select = (key, label, options, hint, multiple) => ({ key, label, options, hint, multiple, type:'select' })
 // A field with `when` is always shown but required only while another field holds that answer (or, for checkboxes, includes it).
+// A `branch` field is also hidden until then. A `from` field starts with that project value for the project head.
 export const fieldApplies = (field, values) => { if (!field.when) return true; const answer = values?.[field.when.key]; return Array.isArray(answer) ? answer.includes(field.when.value) : answer === field.when.value }
 const editorLink = 'Enter link of Tracker. Set the document’s General Access to “Editor”.'
 
@@ -87,12 +90,32 @@ const financeForm = { id:'finance', title:'Finance Papers Request Form', descrip
  ]),
  pick('supplierDatabase','Do you require the CSSC Supplier Database?',['Yes','No'])
 ]}
-const gearForm = { id:'gear', title:'GEAR Form', description:'FMO equipment, extra merchandise and project resources.', fields:[
- note('gearNotes','Request Timeline',['Event equipment: at least 2 weeks before the event.','Extra merchandise and project resources: 3–5 working days before the event.','Urgent same-day requests must be submitted before the resource claiming schedule and depend on availability.'],[{label:'GEAR Form',href:'https://docs.google.com/forms/d/e/1FAIpQLSfzDofShWdaW0b5UE9yYJTz2D_crSD6ZZ_rz4kz-uyQBOGZVg/closedform'}]),
- link('gearDocument','Filled-up Google Document',editorLink),
- date('gearDeadline','Internal Deadline for the Earliest Material/s'),
- pick('resourceType','Type of Resource Requirement',['FMO Equipments (tables, chairs, and other equipments the council does not have)','Extra Merchandise (prizes, giveaways, and tokens)','Project Resources/Materials (papers, pens, and other council materials)','Sciger Request (sciger mascot)'],true),
- pick('gearStatus','GEAR Form Status',['Not yet submitted','Submitted / For Processing','Completed / Approved'])
+// GEAR Google Form '26–'27. Q12 picks one borrowing section; the other section's questions are hidden, as the Google Form skips them.
+const gearSource = { fmo:'Facilities Management Office', room:'College of Science Student Council - Council Room (includes Sciger Request)' }
+const gearBranch = (field, source) => ({ ...field, when:{ key:'gearSource', value:source }, branch:true })
+const fmoEquipment = ['Flagpole/stand','Lights','Long table (3ft x 8ft) wooden','Mono-block chair','Panel board - horizontal (4ft x 8ft) Landscape','Panel board - vertical (8ft x 4ft) Portrait','Platform regular (4ft x 8ft)','Platform - small (4ft x 4ft)','Podium','Service vehicle (Elf Truck)','Sound system for outdoor','Sound system indoor basic','Tent regular (8ft x 16ft) Medium','Tent - small (8ft x 8ft)','Torch','VIP chair','Microphones','Microphone Stand','White Projector Screen']
+const gearForm = { id:'gear', title:'GEAR Form', description:'This form shall serve as an avenue for requesting equipment, materials, and resources from the Facilities Management Office that are essential for your event/project. Rest assured, the Office of the Assistant Treasurer will do its very best in delivering our services with utmost care and efficacy.', fields:[
+ note('gearNotes','General Reminders',['Kindly accomplish this request form 3 weeks prior (for FMO requests) / 1 week prior (for Council Room and Sciger Mascot requests) to your event/project.','Preferably have the project head answer this form.','The equipment and materials available in the CSSC Room are listed in the council’s Google Sheet. These items are also listed below.'],undefined,
+  {id:'gear-fmo-list',title:'List of equipment and materials available for request from the Facilities Management Office',body:[{ol:fmoEquipment}]}),
+ contacts('gearContacts','Concerns and Inquiries','For any concerns and inquiries, please do not hesitate to contact the following:',[
+  { name:'Allynsie Cajigas', role:'Assistant Treasurer - Project Head', facebook:'https://www.facebook.com/lynsie.cajigas', email:'allynsie.cajigas.sci@ust.edu.ph' },
+  { name:'Faith Albina', role:'Executive Coordinator to the Assistant Treasurer - Project Head', email:'jayszielfaith.albina.sci@ust.edu.ph' },
+  { name:'Juliana Cadeliña', role:'Executive Director for the Logistics Committee - Assistant Project Head', facebook:'https://www.facebook.com/cadelinaannika', email:'julianaannika.cadelina.sci@ust.edu.ph' },
+  { name:'Ross Ayuyao', role:'Executive Director for the Logistics Committee - Assistant Project Head', facebook:'https://www.facebook.com/rossallen.ayuyao', email:'rossallen.ayuyao.sci@ust.edu.ph' }
+ ]),
+ group('gearEventGroup','Event/Project Details'),
+ { ...date('gearStartDate','Start of Event'), from:'startDate' },
+ { ...date('gearEndDate','End of Event'), from:'endDate' },
+ text('gearTime','Start and End Time of the Event','For example, 1:30 PM - 4:30 PM.'),
+ pick('gearSource','From which office / room will you be borrowing materials or equipment from?',[gearSource.fmo,gearSource.room]),
+ gearBranch(group('gearFmoGroup','Request to the Facilities Management Office'),gearSource.fmo),
+ gearBranch(area('gearFmoItems','Equipment and Quantity to be Borrowed',[['Click ',{scroll:'gear-fmo-list',label:'View available equipment'},' to scroll up to the list of equipment and materials available from the Facilities Management Office.'],'For example: Vertical Panel boards - 3, Table - 2.']),gearSource.fmo),
+ gearBranch(text('gearFmoDate','Preferred date to receive the required equipment?','For example, 3 days prior to the event, 1 week prior to the event.'),gearSource.fmo),
+ gearBranch(group('gearRoomGroup','Request to the College of Science Student Council - Council Room'),gearSource.room),
+ gearBranch(pick('gearSciger','Will you be borrowing the Sciger Mascot?',['Yes','No']),gearSource.room),
+ gearBranch(area('gearRoomItems','Equipment and Quantity to be Borrowed','Kindly access the council’s Google Sheet of items available in the CSSC Room for borrowing. For example: Vertical Panel boards - 3, Table - 2.'),gearSource.room),
+ gearBranch(text('gearRoomDate','Preferred date to receive the required equipment?','For example, 3 days prior to the event, 1 week prior to the event.'),gearSource.room),
+ note('gearClosing','Thank You',['Thank you very much for answering this form and trusting our Office with these matters. We won’t disappoint you!'])
 ]}
 const visualForm = { id:'visual', title:'PR Visual Request Form', description:'Publication materials, in collaboration with the OEVP Promotions and Marketing Committee.', fields:[
  note('visualNotes','Guidelines',['Requests not submitted through this form will not be taken into account. Changes to requested materials must be made at least 7 days before the internal deadline, not the posting date. Incomplete requests cannot be submitted, for example without a rationale or mood board. Indicate in the tracker if captions are requested. Write N/A if the requester provides them. An acknowledgement email with the tracker is sent to the project head.']),
@@ -150,6 +173,7 @@ const evaluationForm = { id:'evaluation', title:'Evaluation Scheme Request Form'
  csscEncoded(select('evalNature','Nature of Event (as encoded in eReSERVe)',natureOptions.filter(option => option !== notApplicable),undefined,true)),
  csscEncoded(text('evalSpeakers','Name of Speaker/s (if applicable)','If applicable, enter the full name/s of the speaker/s. If not applicable, write “N/A”.')),
  csscEncoded(pick('evalRegistration','Will you request pre-registration and registration forms?',['Yes (both online)','Yes (online pre-registration, physical onsite registration form)','No'])),
+ csscEncoded(pick('evalCertificates','Certificate for Speakers, Participants, and/or Sponsors',['Speakers','Participants','Sponsors','None'],true,'Check every group that will receive a certificate, or choose None.')),
  csscEncoded(area('evalOtherNotes','Other Notes',undefined,true))
 ]}
 
@@ -166,7 +190,7 @@ export const isFormRequested = (project, form) => { const answer = project?.form
 export function activeRequestForms(office, project, formId) {
  return (requestForms[office] || []).filter(form => (!formId || form.id === formId) && isFormRequested(project, form))
 }
-const isInfo = field => field.type === 'note' || field.type === 'group'
+const isInfo = field => ['note','group','contacts'].includes(field.type)
 const hasValue = value => Array.isArray(value) ? value.length > 0 : !!String(value ?? '').trim()
 export const formHasAnswers = (form, values) => form.fields.some(field => !isInfo(field) && hasValue(values[field.key]))
 export function requestFieldError(field, value) {

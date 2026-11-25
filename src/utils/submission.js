@@ -16,8 +16,9 @@ export function projectSchedules(project){
 }
 export const filledRows=schedules=>scheduleGroups.flatMap(group=>(schedules[group]||[]).filter(row=>Object.values(row).some(Boolean)).map(row=>({...row,group})))
 export function initialError(d){
- if(['title','folderLink','activityType','eReserve','description','proponents','participantsCount'].some(key=>!String(d[key]||'').trim())||Number(d.participantsCount)<=0||!Number.isInteger(Number(d.participantsCount))||!d.participants?.length||!d.sdgs?.length)return 'Please fill out all required input fields in order to proceed to the next step.'
+ if(['title','folderLink','activityType','eReserve','description','proponents','headFacebook','headMobile','headEmail','participantsCount'].some(key=>!String(d[key]||'').trim())||Number(d.participantsCount)<=0||!Number.isInteger(Number(d.participantsCount))||!d.participants?.length||!d.sdgs?.length)return 'Please fill out all required input fields in order to proceed to the next step.'
  if(!driveFolderUrl(d.folderLink))return 'Please enter a valid Google Drive folder link.'
+ for(const key of ['headFacebook','headMobile','headEmail']){const message=fieldError(key,d[key]);if(message)return message}
  return ''
 }
 const range=row=>[new Date(`${row.startDate}T${row.startTime}`).getTime(),new Date(`${row.endDate}T${row.endTime}`).getTime()]
@@ -76,12 +77,21 @@ export function googleFileUrl(value){
   return ['docs.google.com','drive.google.com'].includes(url.hostname)?url.href:''
  } catch { return '' }
 }
+export function facebookUrl(value){
+ try {
+  const raw=String(value||'').trim(),url=new URL(/^https?:\/\//i.test(raw)?raw:`https://${raw}`)
+  return /(^|\.)(facebook\.com|fb\.com)$/.test(url.hostname)&&url.pathname.length>1?url.href:''
+ } catch { return '' }
+}
 export const folderLinkMessage='Enter a Google Drive folder link, e.g. https://drive.google.com/drive/folders/…'
 export function fieldError(key,value) {
  if (!String(value ?? '').trim()) return 'This field is required.'
  if (key === 'folderLink') {
   return driveFolderUrl(value)?'':folderLinkMessage
  }
+ if (key==='headFacebook'&&!facebookUrl(value))return 'Enter a Facebook profile link, e.g. https://facebook.com/yourname'
+ if (key==='headMobile'&&!/^(09|\+639)\d{9}$/.test(String(value).replace(/[\s-]/g,'')))return 'Enter a PH mobile number, e.g. 0917 123 4567'
+ if (key==='headEmail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim()))return 'Enter a valid email address, e.g. name@example.com'
  if (key==='participantsCount'&&(!Number.isInteger(Number(value))||Number(value)<=0))return 'Enter a whole number greater than zero.'
  if (key==='totalAmount'&&(!Number.isFinite(Number(value))||Number(value)<0))return 'Enter an amount of zero or greater.'
  return ''

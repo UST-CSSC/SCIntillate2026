@@ -46,4 +46,6 @@
 
 .approver-symbol { width:200px; height:175px; max-width:100%; flex-shrink:0; }
 .aaf-upload-icon { transform:rotate(180deg); }
+.aaf-link { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.aaf-link input { flex:1 1 220px; min-width:0; min-height:40px; padding:8px 12px; background:var(--surface); border:var(--border-width) solid var(--line); border-radius:var(--radius-control); font:inherit; }
 .parallel-offices>div { flex-wrap:wrap; gap:6px 12px; }

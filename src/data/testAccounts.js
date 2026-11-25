@@ -1,4 +1,5 @@
-// Demo identities define assigned offices and permissions; production authentication is not connected.
+// Reference list of the demo accounts created as Strapi users in the local database (role = Strapi `position`).
+// The app does not read this file; login always goes through Strapi. Never create these accounts in production.
 export const testPassword = 'Scintillate2026!'
 export const testAccounts = [
   { email: 'projecthead@example.com', actor: 1, role: 'Project Head', canApprove: false },
@@ -17,15 +18,3 @@ export const testAccounts = [
   { email: 'president@example.com', actor: 2, role: 'President', officeId: 'president', canApprove: true },
   { email: 'secretary@example.com', actor: 3, role: 'Secretary', officeId: 'secretary', canApprove: true, canEncode: true },
 ]
-export function resolveTestAccount(email, password) {
-  if (password !== testPassword) return null
-  return testAccounts.find(account => account.email === email.trim().toLowerCase()) || null
-}
-export function currentAccount(profile) {
-  if (!profile) return null
-  const account = testAccounts.find(account => account.email === profile.email?.toLowerCase())
-  if (!account) return null
-  const roles = account.actor === 2 ? {president:'President',internalVicePresident:'Internal Vice President'} : account.actor === 3 ? {secretary:'Secretary',assistantSecretary:'Assistant Secretary'} : {}
-  const role = roles[profile.approverRole]
-  return {...account,...(role ? {approverRole:profile.approverRole,role} : {})}
-}

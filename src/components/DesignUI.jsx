@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Header from './Header'
 import Sidebar from './Sidebar'
 
-export function Asset({ name, className = '', ...props }) { return name === "19ee4.svg" ? <img src="/assets/cssc-logo.png" alt="UST College of Science Student Council" className="council-logo" /> : assetIcons[name] ? <Icon name={assetIcons[name]} className={className} {...props} /> : <img src={`/assets/figma/${name}`} alt="" className={`figma-asset ${className}`} {...props} /> }
+export function Asset({ name, className = '', ...props }) { return name === "19ee4.svg" ? <img src="/assets/sciger-logo.png" alt="" className="app-logo" /> : assetIcons[name] ? <Icon name={assetIcons[name]} className={className} {...props} /> : <img src={`/assets/figma/${name}`} alt="" className={`figma-asset ${className}`} {...props} /> }
 const COLLAPSE_KEY = 'scintillate.sidebarCollapsed'
 const readCollapsed = () => { try { return localStorage.getItem(COLLAPSE_KEY) === '1' } catch { return false } }
 export function Shell({ children, className = '', long = false }) {

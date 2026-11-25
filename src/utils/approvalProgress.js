@@ -87,6 +87,8 @@ export function approvalWorkflow(project) {
 export const remarkThreads = (project, office) => { const { forms } = formProgress(project, office); return forms.length > 1 ? forms : [] }
 export const threadAgreement = (project, office, formId) => (formId && project.agreements?.[formId]) || project.agreements?.[office] || {}
 export const threadResolved = (project, office, formId) => { const agreement = threadAgreement(project, office, formId); return !!(agreement.head && agreement.office) }
+// Remarks and agreements close once the office is approved, or for offices with several forms, once that form is.
+export const remarksClosed = (project, office, formId) => !!approvalChecks(project)[approvalOffices.find(step => step.office === office)?.id] || !!(formId && project.formApprovals?.[formId])
 export const threadMessages = (project, office, formId) => (project.messages || []).filter(m => m.office === office && (!formId || !m.formId || m.formId === formId))
 function messageResolved(project, message) {
  const forms = message.formId ? [] : remarkThreads(project, message.office)

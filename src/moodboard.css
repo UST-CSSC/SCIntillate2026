@@ -15,13 +15,16 @@ input[type=checkbox],input[type=radio] { accent-color:var(--brand-900); }
 .station-pending .station-circle { background:var(--warning-bg); border-color:var(--warning); }
 .station-pending .station-circle i { background:var(--warning); }
 
-.login-screen { min-height:100dvh; height:auto; padding:36px max(28px,5vw); display:flex; flex-direction:column; align-items:flex-start; gap:16px; position:relative; overflow:hidden; background:linear-gradient(to right,var(--surface) 42.5694%,var(--canvas) 42.5694%); }
-.login-screen>.login-brand,.login-screen>h1,.login-screen>.login-intro,.login-screen>.signup-link { position:static; width:calc(42.5694vw - max(56px,10vw)); height:auto; margin:0; }
-.login-screen>.login-brand { display:flex; align-items:center; gap:12px; font-size:24px; margin-bottom:32px; }
-.login-screen>.login-brand .brand-circle { width:48px; height:48px; }
-.login-screen>h1 { font-size:40px; line-height:1.2; }
-.login-screen>.login-intro { font-size:18px; line-height:1.5; margin-bottom:12px; }
-.login-screen>form { display:flex; flex-direction:column; gap:20px; width:calc(42.5694vw - max(56px,10vw)); position:relative; }
+/* Login: a light column with the logo and form on the left; the photo slideshow fills the whole right side. */
+.login-screen { min-height:100dvh; height:auto; padding:0; display:grid; grid-template-columns:minmax(400px, 36%) 1fr; position:relative; overflow:hidden; background:var(--surface); }
+.login-card { display:flex; flex-direction:column; align-items:center; gap:16px; padding:40px clamp(24px, 4vw, 56px) 24px; background:var(--surface); }
+.login-card>* { position:static; width:100%; max-width:420px; height:auto; margin:0; }
+.login-card>.login-brand { margin-top:auto; margin-bottom:12px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; font-size:24px; }
+.login-card>.login-brand .brand-circle { width:clamp(128px, 19vh, 184px); height:clamp(128px, 19vh, 184px); }
+.login-card>h1 { font-family:var(--font-heading); font-weight:800; font-size:30px; line-height:1.2; text-align:center; color:var(--brand-900); }
+.login-card>.login-intro { font-size:16px; line-height:1.5; letter-spacing:0; text-align:center; color:var(--text-muted); margin-bottom:8px; }
+.login-card>form { display:flex; flex-direction:column; gap:18px; position:relative; }
+.login-card>.signup-link { margin-bottom:auto; text-align:center; text-wrap:balance; hyphens:none; }
 .login-screen form>label { position:static; width:100%; height:auto; display:flex; flex-direction:column; gap:8px; font-size:14px; line-height:20px; color:var(--text); }
 .login-screen form>label>input:not([type=checkbox]),.login-screen .password-control { position:relative; top:auto; left:auto; width:100%; height:48px; }
 .login-screen form>.remember { position:static; display:flex; flex-direction:row; align-items:center; width:100%; min-height:32px; gap:10px; }
@@ -31,11 +34,26 @@ input[type=checkbox],input[type=radio] { accent-color:var(--brand-900); }
 .login-screen .signup-link { font-size:14px; line-height:1.5; }
 .login-screen .signup-link button { color:var(--brand-900); font-weight:600; }
 .login-error { color:var(--danger); margin:0; font-size:14px; line-height:1.4; }
-@media(max-width:760px) { .login-screen { background:var(--canvas); padding:24px; }.login-screen>.login-brand,.login-screen>h1,.login-screen>.login-intro,.login-screen>.signup-link,.login-screen>form { width:100%;max-width:440px; } }
+@media(max-width:760px) { .login-screen { grid-template-columns:1fr; } .login-card { padding:32px 24px 8px; } .login-card>.login-brand { margin-top:0; } .login-card>.signup-link { margin-bottom:0; } }
 
 .login-institution { display:block; font-family:var(--font-label); font-size:13px; line-height:1.5; font-weight:500; color:var(--text-muted); }
 .login-screen .password-control input { height:100%; min-height:44px; width:100%; background:transparent; padding:10px 48px 10px 14px; }
 .login-screen .password-control button { width:44px; min-height:44px; }
 .login-screen .login-institution { letter-spacing:0; }
+/* Left column type scale: comfortable reading sizes for the login form. */
+.login-card>.login-brand { font-size:32px; gap:14px; }
+.login-card .login-institution { font-size:15px; }
+.login-card>h1 { font-size:40px; }
+.login-card>.login-intro { font-size:18px; }
+.login-card>form { gap:20px; }
+.login-screen .login-card form>label { font-size:16px; line-height:22px; }
+.login-screen .login-card form>label>input:not([type=checkbox]),.login-screen .login-card .password-control { height:52px; }
+.login-screen .login-card input:not([type=checkbox]) { font-size:17px; }
+.login-screen .login-card form>.remember { font-size:16px; }
+.login-screen .login-card .remember input { width:20px; height:20px; }
+.login-screen .login-card .login-submit { height:52px; min-height:52px; font-size:17px; }
+.login-screen .login-card .signup-link { font-size:15px; }
+/* Short laptop screens (about 800px tall or less): same type sizes, tighter spacing so the column fits without scrolling. */
+@media (min-width:761px) and (max-height:820px) { .login-card { gap:14px; padding-top:42px; padding-bottom:16px; } .login-card>.login-brand { margin-bottom:8px; gap:10px; } .login-card>.login-brand .brand-circle { width:132px; height:132px; } .login-card>h1 { font-size:38px; } .login-card>.login-intro { margin-bottom:4px; } .login-card>form { gap:14px; } }
 
 .profile>span:last-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
