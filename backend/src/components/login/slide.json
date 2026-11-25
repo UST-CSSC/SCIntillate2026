@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_login_slides",
+  "info": {
+    "displayName": "Slide",
+    "description": "One login slideshow photo."
+  },
+  "options": {},
+  "attributes": {
+    "altText": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["images"] }
+  }
+}

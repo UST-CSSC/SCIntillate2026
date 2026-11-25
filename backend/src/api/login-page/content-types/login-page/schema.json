@@ -1,0 +1,16 @@
+{
+  "kind": "singleType",
+  "collectionName": "login_pages",
+  "info": {
+    "singularName": "login-page",
+    "pluralName": "login-pages",
+    "displayName": "Login Page",
+    "description": "Photos shown in the login page slideshow, in the order listed."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "slides": { "type": "component", "repeatable": true, "component": "login.slide" }
+  }
+}

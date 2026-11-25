@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "up_users",
+  "info": {
+    "name": "user",
+    "description": "",
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "timestamps": true
+  },
+  "attributes": {
+    "username": { "type": "string", "minLength": 3, "unique": true, "configurable": false, "required": true },
+    "email": { "type": "email", "minLength": 6, "configurable": false, "required": true },
+    "provider": { "type": "string", "configurable": false },
+    "password": { "type": "password", "minLength": 6, "required": true, "configurable": false, "private": true, "searchable": false },
+    "resetPasswordToken": { "type": "string", "configurable": false, "private": true, "searchable": false },
+    "confirmationToken": { "type": "string", "configurable": false, "private": true, "searchable": false },
+    "confirmed": { "type": "boolean", "default": false, "configurable": false },
+    "blocked": { "type": "boolean", "default": false, "configurable": false },
+    "role": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.role", "inversedBy": "users", "configurable": false },
+    "actor": { "type": "integer", "min": 1, "max": 3, "default": 1 },
+    "position": { "type": "string" },
+    "officeId": { "type": "enumeration", "enum": ["externalVicePresident", "treasurer", "assistantTreasurer", "publicRelations", "chiefOfStaff", "auditor", "presidentStaff", "internalVicePresidentStaff", "secretaryStaff", "assistantSecretaryStaff", "president", "secretary"] },
+    "canApprove": { "type": "boolean", "default": false },
+    "canEncode": { "type": "boolean", "default": false },
+    "viewApprovals": { "type": "boolean", "default": true }
+  }
+}
