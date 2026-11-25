@@ -1,13 +1,14 @@
 # Deploying SCIntillate
 
-SCIntillate is deployed as four free services, all created with the council's shared email:
+SCIntillate is deployed as three free services, all created with the council's shared email:
 
 | Service | Hosts |
 |---|---|
 | **Neon** | The Postgres database |
-| **Cloudinary** | Login-page photos |
 | **Render** | Strapi: the API and the admin panel |
 | **Vercel** | The website |
+
+The login-page photos come from the repository (`src/assets/login-slides`). To change them, replace those files and push to `main`. **Cloudinary** (step 2) is optional; it lets admins manage the photos in Strapi instead.
 
 Do the steps in this order. Keep every key and password you copy in a safe place, such as a password manager. Never put them in GitHub, chat or email.
 
@@ -17,7 +18,8 @@ Do the steps in this order. Keep every key and password you copy in a safe place
 3. On the project dashboard, click **Connect**, keep the default database, and copy the **connection string**. It starts with `postgresql://`.
    → This is `DATABASE_URL`.
 
-## 2. Cloudinary (photos)
+## 2. Cloudinary (optional: only if admins should manage the login photos in Strapi)
+Skip this step, and the three `CLOUDINARY_…` variables in step 3, to use the photos in the repository. **Without Cloudinary, never add photos under Content Manager → Login Page on the deployed Strapi.** Render's disk is wiped on every restart, so uploaded photos would turn into broken images. While Login Page stays empty, the website shows the repository photos.
 1. Sign up at **cloudinary.com** (free plan).
 2. Open **Settings → API Keys** (or the dashboard). Copy the **Cloud name**, **API Key** and **API Secret**.
    → These are `CLOUDINARY_NAME`, `CLOUDINARY_KEY` and `CLOUDINARY_SECRET`.
@@ -49,7 +51,7 @@ Do the steps in this order. Keep every key and password you copy in a safe place
 | `DATABASE_SSL` | `true` |
 | `PUBLIC_URL` | the Render address, e.g. `https://scintillate-api.onrender.com` (no slash at the end) |
 | `FRONTEND_URL` | `https://placeholder.vercel.app` for now; you replace it in step 5 |
-| `CLOUDINARY_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET` | from Cloudinary |
+| `CLOUDINARY_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET` | **only if you did step 2**, from Cloudinary; otherwise leave them out |
 | `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY` | click **Generate** for each one. Never reuse the values from a developer's `backend/.env`. |
 
 5. Click **Deploy Web Service**. The first build takes several minutes. Wait for **Live**.
@@ -67,7 +69,7 @@ Do the steps in this order. Keep every key and password you copy in a safe place
 
 ## 6. First-time setup in the admin panel
 Use `https://<render address>/admin`:
-1. **Content Manager → Login Page**: add the slideshow photos and **Save**.
+1. **Content Manager → Login Page**: only with Cloudinary, add the slideshow photos and **Save**. Without Cloudinary, leave it empty.
 2. **Content Manager → User**: create the real council accounts. For each one, set email and username to the person's email, a password, **role** Authenticated, **blocked** off, and their **actor**, **position**, **officeId** and approval switches. Don't create the `@example.com` demo accounts.
 3. **Settings → Administration Panel → Users**: invite the other admins.
 
