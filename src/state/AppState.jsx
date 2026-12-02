@@ -59,7 +59,7 @@ export function AppStateProvider({ children }) {
     if(user?.approverRole&&user.approverRole!==roleId)return false
     const role = approverRoles[user?.actor]?.find(role => role.id === roleId)
     if (!role) return false
-    const profile = { ...user, approverRole:roleId, role:role.label }
+    const profile = { ...user, ...role.actsAs, approverRole:roleId, role:role.label }
     const saved = JSON.stringify({ email:profile.email, approverRole:roleId })
     sessionStorage.setItem(SESSION, saved)
     if(localStorage.getItem(SESSION))localStorage.setItem(SESSION, saved)

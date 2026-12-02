@@ -3,13 +3,15 @@ export { canApproveAs } from './officePermissions.js'
 import { approvalOffices, approvalChecks, approvalWorkflow, awaitingPresidentDecision } from './approvalProgress.js'
 export const approverRoles = {
  2:[{id:'president',label:'President',button:'Click if you’re PRESIDENT'},{id:'internalVicePresident',label:'Internal Vice President',button:'Click if you’re IVP'}],
- 3:[{id:'secretary',label:'Secretary',button:'Click if you’re SECRETARY'},{id:'assistantSecretary',label:'Assistant Secretary',button:'Click if you’re Asst. SECRETARY'}]
+ 3:[{id:'secretary',label:'Secretary',button:'Click if you’re SECRETARY'},{id:'assistantSecretary',label:'Assistant Secretary',button:'Click if you’re Asst. SECRETARY'},
+  // The shared OSEC / OASSEC account can also work as office staff: it then acts as an Actor 1 project head of its own office.
+  {id:'secretaryStaff',label:'OSEC / OASSEC Staff',button:'Click if you’re OSEC / OASSEC STAFF',actsAs:{actor:1,officeId:'secretaryStaff',canApprove:false,canEncode:false,viewApprovals:false}}]
 }
-// The app's user profile from a Strapi user, with the approver role chosen after login (President/IVP, Secretary/Asst. Secretary).
+// The app's user profile from a Strapi user, with the approver role chosen after login (President/IVP, Secretary/Asst. Secretary, or OSEC / OASSEC Staff).
 export const userProfile = (account, approverRoleId) => {
  const profile = { email:account.email, actor:account.actor || 1, role:account.position || '', officeId:account.officeId || undefined, canApprove:!!account.canApprove, canEncode:!!account.canEncode, viewApprovals:account.viewApprovals }
  const role = approverRoles[profile.actor]?.find(role => role.id === approverRoleId)
- return role ? { ...profile, approverRole:approverRoleId, role:role.label } : profile
+ return role ? { ...profile, ...role.actsAs, approverRole:approverRoleId, role:role.label } : profile
 }
 export const actorFromPath = pathname => pathname.startsWith('/actor-2') ? 2 : pathname.startsWith('/actor-3') ? 3 : 1
 export const actorBase = actor => actor === 1 ? '' : `/actor-${actor}`
