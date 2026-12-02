@@ -13,8 +13,9 @@ module.exports = ({ env }) => [
   },
   {
     name: 'strapi::cors',
-    // Only the website may call the API with users' login cookies. FRONTEND_URL is the deployed website address.
-    config: { origin: env.array('FRONTEND_URL', ['http://localhost:5173']), credentials: true },
+    // Only the website may call the API with users' login cookies. FRONTEND_URL is the deployed website address;
+    // the live Vercel address is also listed here so login works even if FRONTEND_URL on Render is out of date.
+    config: { origin: [...env.array('FRONTEND_URL', ['http://localhost:5173']), 'https://sc-intillate2026.vercel.app'], credentials: true },
   },
   'strapi::poweredBy',
   'strapi::query',
