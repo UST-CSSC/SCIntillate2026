@@ -118,8 +118,9 @@ const gearForm = { id:'gear', title:'GEAR Form', description:'This form shall se
  note('gearClosing','Thank You',['Thank you very much for answering this form and trusting our Office with these matters. We won’t disappoint you!'])
 ]}
 const visualForm = { id:'visual', title:'PR Visual Request Form', description:'Publication materials, in collaboration with the OEVP Promotions and Marketing Committee.', fields:[
- note('visualTemplates','Tracker Template',[],[
-  {title:'Template of Publication Materials Tracker',label:'TEMPLATE | (Event Related) Publication Materials Request Form & Tracker',href:'https://docs.google.com/document/d/1w6Gvbjlk8f8sVro-TBerOYU44EXSt0YQbZKV8zV7hGo/edit?usp=sharing'}
+ note('visualTemplates','Tracker Templates',[],[
+  {title:'Template of Event Related Publication Materials Tracker',label:'TEMPLATE | (Event Related) Publication Materials Request Form & Tracker',href:'https://docs.google.com/document/d/1w6Gvbjlk8f8sVro-TBerOYU44EXSt0YQbZKV8zV7hGo/edit?usp=sharing'},
+  {title:'Template of Non-Event Related Publication Materials Tracker',label:'TEMPLATE | (Non-Event Related) Publication Materials Request Form & Tracker',href:'https://docs.google.com/document/d/1obUxCxMpcx2Or4pf59EwjQwivhyUX8OzR-annLlD1_Y/edit?tab=t.4l4mgr7krvvq'}
  ]),
  note('visualNotes','Guidelines',['Requests not submitted through this form will not be taken into account. Changes to requested materials must be made at least 7 days before the internal deadline, not the posting date. Incomplete requests cannot be submitted, for example without a rationale or mood board. Indicate in the tracker if captions are requested. Write N/A if the requester provides them. An acknowledgement email with the tracker is sent to the project head.']),
  link('visualTracker','Visual Request Tracker',editorLink),
