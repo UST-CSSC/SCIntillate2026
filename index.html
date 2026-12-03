@@ -7,9 +7,18 @@
     <link rel="apple-touch-icon" href="/assets/sciger-favicon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SCIntillate UST College of Science</title>
+    <!-- Loading screen, shown before the site's code arrives and while a refresh signs the user back in (App.jsx). Inline so it appears at once; colours mirror src/theme.css. -->
+    <style>
+      .app-loading { min-height:100vh; min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:16px; padding:32px 16px; text-align:center; background:#e0efff; color:#4b627c; font:500 1rem/1.5 'Telegraf','Instrument Sans',Arial,sans-serif; }
+      .app-loading img { width:88px; height:88px; object-fit:contain; }
+      .app-loading-spinner { width:32px; height:32px; border:3px solid #b9cfe4; border-top-color:#295281; border-radius:50%; animation:app-loading-spin .8s linear infinite; }
+      .app-loading p { margin:0; }
+      @keyframes app-loading-spin { to { transform:rotate(360deg) } }
+      @media (prefers-reduced-motion: reduce) { .app-loading-spinner { animation-duration:2.4s } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><main class="app-loading" role="status" aria-live="polite"><img src="/assets/sciger-favicon-180.png" alt="" /><div class="app-loading-spinner" aria-hidden="true"></div><p>Loading SCIntillate…</p></main></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
