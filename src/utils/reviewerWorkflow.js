@@ -4,8 +4,9 @@ import { approvalOffices, approvalChecks, approvalWorkflow, awaitingPresidentDec
 export const approverRoles = {
  2:[{id:'president',label:'President',button:'Click if you’re PRESIDENT'},{id:'internalVicePresident',label:'Internal Vice President',button:'Click if you’re IVP'}],
  3:[{id:'secretary',label:'Secretary',button:'Click if you’re SECRETARY'},{id:'assistantSecretary',label:'Assistant Secretary',button:'Click if you’re Asst. SECRETARY'},
-  // The shared OSEC / OASSEC account can also work as office staff: it then acts as an Actor 1 project head of its own office.
-  {id:'secretaryStaff',label:'OSEC / OASSEC Staff',button:'Click if you’re OSEC / OASSEC STAFF',actsAs:{actor:1,officeId:'secretaryStaff',canApprove:false,canEncode:false,viewApprovals:false}}]
+  // The shared OSEC / OASSEC account can also work as office staff: it then uses the Actor 1 screens as the Secretary
+  // office, so it can submit projects and approve or disapprove from View Approvals, but not encode for E-Reserve.
+  {id:'secretaryStaff',label:'OSEC / OASSEC Staff',button:'Click if you’re OSEC / OASSEC STAFF',actsAs:{actor:1,officeId:'secretary',canApprove:true,canEncode:false,viewApprovals:true}}]
 }
 // The app's user profile from a Strapi user, with the approver role chosen after login (President/IVP, Secretary/Asst. Secretary, or OSEC / OASSEC Staff).
 export const userProfile = (account, approverRoleId) => {

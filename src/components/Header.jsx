@@ -19,7 +19,7 @@ export default function Header({ menuOpen = false, onMenu }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const {actor,home,href,reviewer,loginPath}=useActor()
-  const notifications=allNotifications.filter(n=>(n.audience||1)===actor&&(n.step?canApproveAs(user,n.step):(n.recipientEmail||projects.find(p=>p.id===n.projectId)?.createdByEmail)===user?.email))
+  const notifications=allNotifications.filter(n=>n.step?canApproveAs(user,n.step):(n.audience||1)===actor&&(n.recipientEmail||projects.find(p=>p.id===n.projectId)?.createdByEmail)===user?.email)
   const unread = notifications.filter(n => !n.read).length
   const selecting=reviewer&&!user?.approverRole
   const pageTitle = pageTitles.find(([path]) => pathname.includes(path))?.[1] || 'Dashboard'

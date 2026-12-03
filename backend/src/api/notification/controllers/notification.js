@@ -2,7 +2,7 @@
 
 const { NOTIFICATION, currentUser, toNotice, noticeVisible } = require('../../../workflow');
 
-const visibleRecords = async (user) => (await strapi.db.query(NOTIFICATION).findMany({ where: { audience: user.actor }, orderBy: { at: 'desc' } })).filter((record) => noticeVisible(toNotice(record), user));
+const visibleRecords = async (user) => (await strapi.db.query(NOTIFICATION).findMany({ orderBy: { at: 'desc' } })).filter((record) => noticeVisible(toNotice(record), user));
 
 module.exports = {
   async list(ctx) {

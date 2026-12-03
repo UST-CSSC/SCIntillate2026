@@ -27,7 +27,9 @@ const toRecord = (project) => {
 };
 
 const toNotice = ({ key, projectId, recipientEmail, audience, step, title, status, at, read }) => withoutNulls({ id: key, projectId, recipientEmail, audience, step, title, status, at, read });
-const noticeVisible = (notice, user) => (notice.audience || 1) === user.actor && (notice.step ? canApproveAs(user, notice.step) : notice.recipientEmail === user.email);
+// An approval notice reaches whoever can approve its step, on any screen (the OSEC / OASSEC staff mode approves the
+// Secretary step from the Actor 1 screens); other notices go to their recipient on the screen they were sent to.
+const noticeVisible = (notice, user) => notice.step ? canApproveAs(user, notice.step) : (notice.audience || 1) === user.actor && notice.recipientEmail === user.email;
 const projectNoticeRecords = (projectId) => strapi.db.query(NOTIFICATION).findMany({ where: { projectId } });
 
 // Saves the notification list an action produced: creates new ones, updates changed ones, deletes removed ones.

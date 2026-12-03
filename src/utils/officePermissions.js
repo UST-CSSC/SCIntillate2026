@@ -1,7 +1,8 @@
 import { approvalOffices } from './approvalProgress.js'
 
 const actorOffices = {
-  1: ['externalVicePresident', 'treasurer', 'assistantTreasurer', 'publicRelations', 'chiefOfStaff', 'auditor'],
+  // 'secretary' here is only reached by the OSEC / OASSEC account in staff mode.
+  1: ['externalVicePresident', 'treasurer', 'assistantTreasurer', 'publicRelations', 'chiefOfStaff', 'auditor', 'secretary'],
   2: ['president'],
   3: ['secretary']
 }
@@ -15,7 +16,7 @@ export function canApproveAs(user, checkId) {
   return checkId === office.id || (checkId === 'eReserve' && office.id === 'secretary' && user.canEncode === true)
 }
 export function canCreateProject(user) {
-  return !!user && user.actor === 1 && !['president','secretary'].includes(user.officeId)
+  return !!user && user.actor === 1 && user.officeId !== 'president'
 }
 export function canViewApprovals(user) {
   return !!user && (user.actor || 1) === 1 && user.viewApprovals !== false
