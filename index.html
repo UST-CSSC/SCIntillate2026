@@ -7,18 +7,33 @@
     <link rel="apple-touch-icon" href="/assets/sciger-favicon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SCIntillate UST College of Science</title>
-    <!-- Loading screen, shown before the site's code arrives and while a refresh signs the user back in (App.jsx). Inline so it appears at once; colours mirror src/theme.css. -->
+    <!-- Loading screen, shown before the site's code arrives and while a refresh signs the user back in (App.jsx uses the same markup).
+         Inline so it appears at once; it mirrors the Page not found screen, with colours copied from src/theme.css. -->
     <style>
-      .app-loading { min-height:100vh; min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:16px; padding:32px 16px; text-align:center; background:#e0efff; color:#4b627c; font:500 1rem/1.5 'Telegraf','Instrument Sans',Arial,sans-serif; }
-      .app-loading img { width:88px; height:88px; object-fit:contain; }
-      .app-loading-spinner { width:32px; height:32px; border:3px solid #b9cfe4; border-top-color:#295281; border-radius:50%; animation:app-loading-spin .8s linear infinite; }
-      .app-loading p { margin:0; }
-      @keyframes app-loading-spin { to { transform:rotate(360deg) } }
-      @media (prefers-reduced-motion: reduce) { .app-loading-spinner { animation-duration:2.4s } }
+      .app-loading { position:fixed; inset:0; overflow:hidden; display:grid; place-items:center; padding:32px 16px; background:radial-gradient(circle at 30% 20%,#5b8bc3 0%,#295281 55%,#1b3a5e 100%); font-family:'Telegraf','Instrument Sans',Arial,sans-serif; }
+      .app-loading-orbs { position:absolute; inset:0; pointer-events:none; }
+      .app-loading-orbs i { position:absolute; border-radius:50%; filter:blur(48px); opacity:.45; animation:app-loading-drift 6s ease-in-out infinite alternate; }
+      .app-loading-orbs i:nth-child(1) { width:360px; height:360px; top:-90px; left:-70px; background:#add8ff; }
+      .app-loading-orbs i:nth-child(2) { width:280px; height:280px; bottom:-70px; right:-50px; background:#ffcc34; opacity:.3; animation-delay:-2s; }
+      .app-loading-orbs i:nth-child(3) { width:200px; height:200px; top:42%; right:22%; background:#5b8bc3; animation-delay:-4s; }
+      .app-loading-card { position:relative; width:min(420px,100%); padding:36px 32px 32px; text-align:center; background:#f3f9ff; border:1px solid #b9cfe4; border-radius:19px; box-shadow:0 24px 60px rgba(27,58,94,.4); animation:app-loading-in .4s cubic-bezier(.22,1,.36,1) both; }
+      .app-loading-mascot { display:block; width:140px; height:140px; margin:0 auto 12px; object-fit:contain; animation:app-loading-bob 2.4s ease-in-out infinite; }
+      .app-loading-eyebrow { margin:0; font-family:'Garet','Telegraf',Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#5b8bc3; }
+      .app-loading-card h1 { margin:6px 0 8px; font-family:'Avenir ExtraBold','Avenir Next','Telegraf',Arial,sans-serif; font-size:26px; font-weight:800; line-height:1.2; color:#295281; }
+      .app-loading-card h1 + p { margin:0 auto 24px; max-width:32ch; font-size:15px; line-height:1.6; color:#4b627c; }
+      .app-loading-bar { height:6px; overflow:hidden; border-radius:999px; background:#e0efff; }
+      .app-loading-bar span { display:block; width:40%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#5b8bc3,#295281); animation:app-loading-slide 1.3s cubic-bezier(.65,0,.35,1) infinite; }
+      @keyframes app-loading-drift { to { transform:translate(40px,30px) } }
+      @keyframes app-loading-in { from { opacity:0; transform:translateY(8px) } }
+      @keyframes app-loading-bob { 50% { transform:translateY(-6px) } }
+      @keyframes app-loading-slide { from { transform:translateX(-100%) } to { transform:translateX(250%) } }
+      @keyframes app-loading-pulse { 50% { opacity:.4 } }
+      @media (max-width:480px) { .app-loading-card { padding:28px 20px 24px; } .app-loading-mascot { width:112px; height:112px; } .app-loading-card h1 { font-size:22px; } }
+      @media (prefers-reduced-motion:reduce) { .app-loading-orbs i,.app-loading-card,.app-loading-mascot { animation:none; } .app-loading-bar span { width:100%; animation:app-loading-pulse 2s ease-in-out infinite; } }
     </style>
   </head>
   <body>
-    <div id="root"><main class="app-loading" role="status" aria-live="polite"><img src="/assets/sciger-favicon-180.png" alt="" /><div class="app-loading-spinner" aria-hidden="true"></div><p>Loading SCIntillate…</p></main></div>
+    <div id="root"><main class="app-loading" role="status" aria-live="polite"><div class="app-loading-orbs" aria-hidden="true"><i></i><i></i><i></i></div><section class="app-loading-card"><img class="app-loading-mascot" src="/assets/sciger-favicon-180.png" alt="" width="140" height="140" /><p class="app-loading-eyebrow">SCIntillate</p><h1>Loading…</h1><p>Getting your page ready. This can take up to a minute if the server was asleep.</p><div class="app-loading-bar" aria-hidden="true"><span></span></div></section></main></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
