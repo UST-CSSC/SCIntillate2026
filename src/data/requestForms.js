@@ -118,11 +118,17 @@ const gearForm = { id:'gear', title:'GEAR Form', description:'This form shall se
  note('gearClosing','Thank You',['Thank you very much for answering this form and trusting our Office with these matters. We won’t disappoint you!'])
 ]}
 const visualForm = { id:'visual', title:'PR Visual Request Form', description:'Publication materials, in collaboration with the OEVP Promotions and Marketing Committee.', fields:[
+ note('visualTemplates','Tracker Template',[],[
+  {title:'Template of Publication Materials Tracker',label:'TEMPLATE | (Event Related) Publication Materials Request Form & Tracker',href:'https://docs.google.com/document/d/1w6Gvbjlk8f8sVro-TBerOYU44EXSt0YQbZKV8zV7hGo/edit?usp=sharing'}
+ ]),
  note('visualNotes','Guidelines',['Requests not submitted through this form will not be taken into account. Changes to requested materials must be made at least 7 days before the internal deadline, not the posting date. Incomplete requests cannot be submitted, for example without a rationale or mood board. Indicate in the tracker if captions are requested. Write N/A if the requester provides them. An acknowledgement email with the tracker is sent to the project head.']),
  link('visualTracker','Visual Request Tracker',editorLink),
  date('visualDeadline','Internal Deadline for the Earliest Material/s')
 ]}
 const scilensForm = { id:'scilens', title:'Request for SCILens', description:'Event photography, videography and media coverage teams.', fields:[
+ note('scilensTemplates','Tracker Template',[],[
+  {title:'Template of SciLens Coverage Tracker',label:'TEMPLATE | SciLens Committee Coverage Request Form & Tracker',href:'https://docs.google.com/document/d/1pQ265J4WI4lAbWzPgO7_0rA5Ht0P0vSITGCbhvhMXzM/edit?tab=t.4l4mgr7krvvq'}
+ ]),
  note('scilensNotes','Notes',['Copy the SciLens Coverage Request Form & Tracker and fill in the details for the event. Requests with incomplete information will not be processed.']),
  pick('scilensNature','Nature of Request',['Documentation','Photoshoot','Photo Editing','Livestream','Video Editing','Other'],true),
  text('scilensOther','If Other, specify',undefined,true),
