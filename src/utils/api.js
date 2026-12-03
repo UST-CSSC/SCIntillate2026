@@ -1,5 +1,7 @@
-// Strapi base URL. Set VITE_API_URL for deployed builds; development defaults to the local Strapi.
-export const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:1337' : '')
+// Strapi base URL. Deployed, the website calls its own domain and vercel.json forwards /api and /uploads to Strapi,
+// so the login cookie is first-party and browsers that block third-party cookies keep users signed in on refresh.
+// Development calls the local Strapi, or VITE_API_URL when set.
+export const apiUrl = import.meta.env.DEV ? import.meta.env.VITE_API_URL || 'http://localhost:1337' : ''
 
 // Access tokens last 10 minutes; one is shared by concurrent calls so the refresh cookie is rotated only once.
 let token = null, tokenExpires = 0

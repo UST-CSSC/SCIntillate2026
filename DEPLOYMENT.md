@@ -60,12 +60,12 @@ Skip this step, and the three `CLOUDINARY_…` variables in step 3, to use the p
 ## 4. Vercel (website)
 1. Sign up at **vercel.com** with **GitHub** and allow access to `UST-CSSC/SCIntillate2026`.
 2. **Add New → Project** and import `SCIntillate2026`. Vercel detects **Vite**. Leave the Root Directory as `./` and the build settings at their defaults.
-3. Under **Environment Variables**, add `VITE_API_URL` = the Render address, e.g. `https://scintillate-api.onrender.com` (no slash at the end).
+3. No environment variables are needed. The website calls `/api` on its own address, and [vercel.json](vercel.json) forwards `/api` and `/uploads` to the Render address written there. This keeps the login cookie on the website's own domain, so browsers that block third-party cookies (Safari, iPhones, Incognito) keep people logged in when they refresh.
 4. Click **Deploy**. When it finishes, copy the website address, e.g. `https://scintillate2026.vercel.app`.
 
 ## 5. Connect the two
 1. In Render, open the web service, go to **Environment**, change `FRONTEND_URL` to the Vercel address (no slash at the end), and save. Render redeploys automatically.
-2. If either address ever changes, update this pair: `FRONTEND_URL` on Render, and `VITE_API_URL` on Vercel. After changing `VITE_API_URL`, redeploy on Vercel, because it's read when the website is built.
+2. If either address ever changes, update this pair: `FRONTEND_URL` on Render, and the Render address in both rules of [vercel.json](vercel.json). Changing vercel.json needs a commit and a new Vercel deployment.
 
 ## 6. First-time setup in the admin panel
 Use `https://<render address>/admin`:

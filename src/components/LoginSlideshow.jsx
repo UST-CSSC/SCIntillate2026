@@ -7,9 +7,8 @@ const bundled = Object.keys(files).sort((a, b) => a.localeCompare(b, undefined, 
 // Slides are managed in Strapi (Content Manager → Login Page). The bundled photos show when Strapi cannot be reached or the Login Page has never been saved.
 const interval = 4500, reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 export default function LoginSlideshow() {
- const [slides, setSlides] = useState(api ? [] : bundled), [index, setIndex] = useState(0), [hovered, setHovered] = useState(false), [stopped, setStopped] = useState(reduceMotion), swipe = useRef(null)
+ const [slides, setSlides] = useState([]), [index, setIndex] = useState(0), [hovered, setHovered] = useState(false), [stopped, setStopped] = useState(reduceMotion), swipe = useRef(null)
  useEffect(() => {
-  if (!api) return
   let live = true
   fetch(`${api}/api/login-page?populate[slides][populate]=image`).then(r => r.ok ? r.json() : Promise.reject()).then(({ data }) => { const list = (data?.slides || []).filter(s => s.image?.url); if (live) { setSlides(list.map((s, i) => ({ src:s.image.url.startsWith('http') ? s.image.url : api + s.image.url, alt:s.altText || s.image.alternativeText || `College of Science photo ${i + 1} of ${list.length}` }))); setIndex(0) } }).catch(() => { if (live) setSlides(bundled) })
   return () => { live = false }
