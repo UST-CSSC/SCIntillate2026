@@ -2,14 +2,24 @@ import { blankSchedules } from '../utils/submission'
 import { natureOptions, flagOptions } from '../data/activityOptions'
 import { approverRoles, userProfile } from '../utils/reviewerWorkflow'
 import * as act from '../utils/projectActions'
-import { apiUrl, accessToken, rememberToken, apiCall } from '../utils/api'
+import { apiUrl, accessToken, rememberToken, apiCall, unreachable } from '../utils/api'
 import { createContext, useContext, useEffect, useState } from 'react'
 
 // Only the email and chosen approver role are stored; a Strapi session itself lives in Strapi's httpOnly refresh cookie.
 const SESSION = 'scintillate.user'
 const savedSession = () => { try { return JSON.parse(sessionStorage.getItem(SESSION) || localStorage.getItem(SESSION) || 'null') } catch { return null } }
 const clearSession = () => { localStorage.removeItem(SESSION); sessionStorage.removeItem(SESSION) }
-const strapiUser = async () => { const jwt = await accessToken(); return jwt ? fetch(`${apiUrl}/api/users/me`, { headers:{ Authorization:`Bearer ${jwt}` } }).then(r => r.ok ? r.json() : null).catch(() => null) : null }
+// Resolves to the signed-in Strapi user, or null when Strapi says the session has ended.
+// Throws when the server cannot be reached, so a slow connection does not sign anyone out.
+const strapiUser = async (retry = true) => {
+  const jwt = await accessToken()
+  if (!jwt) return null
+  const r = await fetch(`${apiUrl}/api/users/me`, { headers:{ Authorization:`Bearer ${jwt}` } }).catch(() => null)
+  if (!r || r.status >= 500) throw new Error(unreachable)
+  // A kept access token can be refused if the session was ended elsewhere; the refresh cookie then decides.
+  if (r.status === 401 && retry) { rememberToken(null); return strapiUser(false) }
+  return r.ok ? r.json() : null
+}
 const StateContext = createContext(null)
 export const offices = ['Office of the External Vice President', 'Office of the Public Relations Officer', 'Office of the Treasurer', 'Office of the Assistant Treasurer', 'Office of the Chief-of-Staff']
 export const blankDraft = () => ({ title: '', activityType: '', eReserve: '', description: '', proponents: '', headFacebook: '', headMobile: '', headEmail: '', participantsCount: '', participants: [], sdgs: [], venue: '', venueAccess:'', venueUsage:'', wholeVenue:'', startDate: '', startTime: '', startEndTime: '', endDate: '', endStartTime: '', endTime: '', materials: '', folderLink: '', funds: [], totalAmount: '', nature: [], flags: [], officeRequests: {}, formRequests: {}, schedules:blankSchedules() })
@@ -19,9 +29,9 @@ export function AppStateProvider({ children }) {
   // Projects and notifications come from Strapi: projects holds full records the user may see; schedule holds every active project's venue and dates.
   const [state, setState] = useState(() => ({ projects:[], schedule:[], notifications:[], draft:blankDraft(), draftsByOwner:{} }))
   const [user, setUser] = useState(null)
-  const [authReady, setAuthReady] = useState(() => !savedSession())
+  const [authReady, setAuthReady] = useState(() => !savedSession()), [authError, setAuthError] = useState(false)
   // After a reload, Strapi confirms who is signed in and returns their current actor, office and permissions.
-  useEffect(() => { const s = savedSession(); if (!s) return; strapiUser().then(me => { if (me) setUser(userProfile(me, s.approverRole)); else clearSession() }).finally(() => setAuthReady(true)) }, [])
+  useEffect(() => { const s = savedSession(); if (!s) return; strapiUser().then(me => { if (me) setUser(userProfile(me, s.approverRole)); else { clearSession(); rememberToken(null) } }, () => setAuthError(true)).finally(() => setAuthReady(true)) }, [])
   const [toast, setToast] = useState(null)
   const notify = message => setToast({ id:crypto.randomUUID(), message })
   useEffect(() => { if(!toast)return; const timer=setTimeout(()=>setToast(null),4000); return ()=>clearTimeout(timer) }, [toast])
@@ -105,7 +115,7 @@ export function AppStateProvider({ children }) {
   const agree = (id, office, role, formId) => { const at=timestamp(); return runAction(id, p => act.agree(p, user, office, role, formId, at), 'agree', { office, role, formId }) }
   const saveAAFLink = (id, url) => { const at=timestamp(); return runAction(id, p => act.recordAAF(p, user, url, at), 'recordAAF', { url }) }
   const markRead = id => { setState(s => ({ ...s, notifications: s.notifications.map(n => !id || n.id === id ? { ...n, read: true } : n) })); apiCall(`notifications/read${role}`, { id }).catch(error => notify(error.message)) }
-  return <StateContext.Provider value={{ ...state, draft:draftFor(state), user, authReady, login, selectApprover, logout, updateDraft, discardDraft, saveProject, updateProject, approveStage, disapproveProject, decideDisapproval, cancelProject, saveRequest, approveRequest, sendMessage, agree, saveAAFLink, markRead, notify }}>{children}<div className="toast-region" role="status" aria-live="polite">{toast&&<p key={toast.id} className="app-toast">{toast.message}</p>}</div></StateContext.Provider>
+  return <StateContext.Provider value={{ ...state, draft:draftFor(state), user, authReady, authError, login, selectApprover, logout, updateDraft, discardDraft, saveProject, updateProject, approveStage, disapproveProject, decideDisapproval, cancelProject, saveRequest, approveRequest, sendMessage, agree, saveAAFLink, markRead, notify }}>{children}<div className="toast-region" role="status" aria-live="polite">{toast&&<p key={toast.id} className="app-toast">{toast.message}</p>}</div></StateContext.Provider>
 }
 export const useAppState = () => useContext(StateContext)
 export const dateLabel = value => value ? new Date(value.length === 10 ? value + 'T12:00:00' : value).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''
