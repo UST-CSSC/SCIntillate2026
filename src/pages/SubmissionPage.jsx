@@ -5,7 +5,7 @@ import {Shell,FormHeading,FormRow,Choices,DesignButton,ErrorModal,Modal} from '.
 import {SubmissionProgress,SubmissionMultiSelect,TimeSelect} from '../components/SubmissionControls'
 import Icon from '../components/Icon'
 import {useAppState,offices,dateLabel,blankDraft} from '../state/AppState'
-import {fieldError,initialError,scheduleError,fundingError,projectSchedules,scheduleGroups,scheduleLabels,scheduleSummary,emptyScheduleRow,addScheduleRow,removeScheduleRow,processingWindow,exclusiveChoice,sortSdgs} from '../utils/submission'
+import {fieldError,initialError,scheduleError,fundingError,projectSchedules,scheduleGroups,scheduleLabels,scheduleSummary,emptyScheduleRow,addScheduleRow,removeScheduleRow,processingWindow,exclusiveChoice,sortSdgs,breakGroups} from '../utils/submission'
 import {natureOptions,flagOptions,notApplicable} from '../data/activityOptions'
 import {requestForms} from '../data/requestForms'
 import {sdgs} from '../data/sdgs'
@@ -47,6 +47,7 @@ export default function SubmissionPage({step=1}){
    {[['startTime','Time Start'],['endTime','Time End']].map(([key,title])=><div className="schedule-field" key={key}><span aria-hidden="true">{title}</span><TimeSelect label={`${name} ${title}`} value={row[key]} onChange={value=>changeSchedule(group,index,{[key]:value})}/></div>)}
    <div className="schedule-row-actions"><button className="schedule-clear" type="button" aria-label={`Clear ${name}`} onClick={()=>changeSchedule(group,index,emptyScheduleRow())}>Clear</button>{index>0&&<button className="schedule-delete" type="button" aria-label={`Delete ${name}`} onClick={()=>saveSchedules(removeScheduleRow(schedules,group,index))}>Delete</button>}</div>
   </div>})}
+  {breakGroups.includes(group)&&<small className="field-hint">{scheduleLabels[group].replace(' Schedule','')} cannot include 12:00 PM – 1:00 PM.</small>}
   <button type="button" className="schedule-add" onClick={()=>saveSchedules(addScheduleRow(schedules,group))}><Icon name="plus"/>Add {scheduleLabels[group].replace(' Schedule','')} Row</button>
  </fieldset>)}
  <div className="schedule-actions"><DesignButton type="button" onClick={check}><Icon name="calendar"/>Check Schedule Availability</DesignButton></div>

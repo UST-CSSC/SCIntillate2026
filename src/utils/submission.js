@@ -14,6 +14,13 @@ export function projectSchedules(project){
  if(project.startDate)rows.activity[0]={startDate:project.startDate,endDate:project.endDate||project.startDate,startTime:project.startTime||'',endTime:project.endTime||project.startEndTime||''}
  return rows
 }
+// Ingress and Egress may not run during the 12:00 PM – 1:00 PM break on any day they cover.
+export const breakGroups=['ingress','egress']
+const coversBreak=row=>{
+ const start=new Date(`${row.startDate}T${row.startTime}`),end=new Date(`${row.endDate}T${row.endTime}`)
+ for(const day=new Date(`${row.startDate}T12:00`);day<end;day.setDate(day.getDate()+1)){const breakEnd=new Date(day);breakEnd.setHours(13);if(start<breakEnd&&end>day)return true}
+ return false
+}
 export const filledRows=schedules=>scheduleGroups.flatMap(group=>(schedules[group]||[]).filter(row=>Object.values(row).some(Boolean)).map(row=>({...row,group})))
 export function initialError(d){
  if(['title','folderLink','activityType','eReserve','description','proponents','headFacebook','headMobile','headEmail','participantsCount'].some(key=>!String(d[key]||'').trim())||Number(d.participantsCount)<=0||!Number.isInteger(Number(d.participantsCount))||!d.participants?.length||!d.sdgs?.length)return 'Please fill out all required input fields in order to proceed to the next step.'
@@ -47,6 +54,7 @@ export function scheduleError(d,projects=[]){
  if(processing.short)return `Proposed schedules must start after the 30-working-day processing period ends on ${new Date(`${processing.deadline}T12:00:00`).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Please change the date.`
  for(const group of scheduleGroups)if(!rowUsed(schedules[group][0]))return `Enter a complete ${scheduleLabels[group]} row.`
  for(const row of rows){if(['startDate','endDate','startTime','endTime'].some(key=>!row[key]))return `Complete all four fields in each used ${scheduleLabels[row.group]} row.`;const [start,end]=range(row);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return 'Each schedule must end after it starts.'}
+ for(const row of rows)if(breakGroups.includes(row.group)&&coversBreak(row))return `${scheduleLabels[row.group]} cannot include 12:00 PM – 1:00 PM. Please change the time.`
  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const [a,b]=range(rows[i]),[c,e]=range(rows[j]);if(a<e&&b>c)return 'Schedule rows overlap. Please adjust the date and time.'}
  for(const project of projects){if(project.id===d.id||project.status==='CANCELLED'||!venuesRelated(project.venue,d.venue,[d,...projects]))continue;for(const occupied of filledRows(projectSchedules(project))){const [a,b]=range(occupied);if(rows.some(row=>{const[c,e]=range(row);return c<b&&e>a}))return 'Chosen date and time is unavailable. Please change the project’s date and time in order to proceed to the next step.'}}
  return ''
